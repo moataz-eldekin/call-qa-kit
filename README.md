@@ -2,7 +2,7 @@
 
 An open-source app that helps a supervisor review recorded front-desk calls against a checklist. Built on the [Sully API](https://sully.ai/api). [Sully Transcription](https://docs.sully.ai/) gives the words with their times and voices. [Sully M1](https://docs.sully.ai/sully-m1.md) points at the lines that show each checklist item. Plain code checks that those lines exist and shows the exact words with a play button. **A person listens and confirms every item before it counts.**
 
-**Try it:** a live demo is coming soon. A video walkthrough is coming soon. Until then, `npm install && npm run dev` runs it on your computer with 8 made-up calls and no keys.
+**Try it:** [live demo](https://sullybuild.vercel.app/call-qa) (one click to log in; made-up calls; do not upload a real call; at most 100 live runs a day, 10 for each visitor; after that the samples still work). A video walkthrough is coming soon. To run it on your computer with 8 made-up calls and no keys: `cd app && npm install && npm run dev`.
 
 **M1 never scores a call.** It suggests, and it says where to listen. Until a person has confirmed every item, every page, export and print says "Draft, not reviewed", and there is no total.
 
