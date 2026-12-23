@@ -81,7 +81,7 @@
    "nearby": [],
    "shown": [
     "17 [35.6s desk] And what is the best number to call you on?",
-    "18 [38.4s caller] It's (555) 014-2277."
+    "18 [38.4s caller, unclear] It's (555) 014-2277."
    ]
   },
   {
@@ -111,7 +111,7 @@
    ],
    "nearby": [],
    "shown": [
-    "4 [5.0s caller] Hi, Maya.",
+    "4 [5.0s caller, unclear] Hi, Maya.",
     "5 [5.7s caller] I'd like to book a visit.",
     "9 [13.1s caller] Thomas Reed, March 14th, 1981."
    ]
@@ -143,7 +143,7 @@
    "nearby": [],
    "shown": [
     "1 [0.0s desk] Lakeview Family Health.",
-    "2 [1.6s desk] Aaron speaking."
+    "2 [1.6s desk, unclear] Aaron speaking."
    ]
   },
   {
@@ -161,7 +161,7 @@
     10
    ],
    "shown": [
-    "8 [10.9s caller] Arjun Mehta.",
+    "8 [10.9s caller, unclear] Arjun Mehta.",
     "7 [9.2s desk] What's your full name?",
     "9 [12.2s desk, unclear] Thank you.",
     "10 [13.2s desk] I see you here."
@@ -181,7 +181,7 @@
    ],
    "nearby": [],
    "shown": [
-    "12 [16.0s caller] Lisinopril.",
+    "12 [16.0s caller, unclear] Lisinopril.",
     "13 [17.1s caller] The ten milligram one.",
     "17 [24.4s desk] Is it still the hillside pharmacy on Grand Street?",
     "18 [27.6s caller] Yes, that's the one."
@@ -217,7 +217,7 @@
    "nearby": [],
    "shown": [
     "20 [30.4s desk] So you'd like a refill of lisinopril?",
-    "21 [32.8s desk] Ten milligrams.",
+    "21 [32.8s desk, unclear] Ten milligrams.",
     "22 [34.0s desk] Sent to Hillside Pharmacy."
    ]
   },
@@ -234,8 +234,8 @@
    ],
    "shown": [
     "27 [46.1s desk] I'll pass it on to the nurse.",
-    "28 [48.2s caller] Perfect.",
-    "29 [49.0s caller] Thanks, Erin."
+    "28 [48.2s caller, unclear] Perfect.",
+    "29 [49.0s caller, unclear] Thanks, Erin."
    ]
   },
   {
@@ -267,9 +267,9 @@
    ],
    "nearby": [],
    "shown": [
-    "4 [4.5s caller] Hi, Erin.",
+    "4 [4.5s caller, unclear] Hi, Erin.",
     "5 [5.4s caller] I need a refill of my blood pressure tablets.",
-    "8 [10.9s caller] Arjun Mehta."
+    "8 [10.9s caller, unclear] Arjun Mehta."
    ]
   },
   {
@@ -401,7 +401,7 @@
    "shown": [
     "19 [49.2s caller, unclear] Great.",
     "21 [51.0s desk] Thanks for calling.",
-    "22 [52.4s desk] Goodbye."
+    "22 [52.4s desk, unclear] Goodbye."
    ]
   },
   {
@@ -418,7 +418,7 @@
    ],
    "shown": [
     "1 [0.1s desk] Lakeview Family Health.",
-    "2 [1.7s desk] Good afternoon."
+    "2 [1.7s desk, unclear] Good afternoon."
    ]
   },
   {
@@ -492,7 +492,7 @@
    "shown": [
     "15 [31.6s caller] I want to know if I can take it with dinner instead.",
     "16 [34.8s desk] So you want to ask if you can take the metformin with dinner and not in the morning because it upsets your stomach?",
-    "17 [42.1s caller] Exactly."
+    "17 [42.1s caller, unclear] Exactly."
    ]
   },
   {
@@ -521,7 +521,7 @@
     19
    ],
    "shown": [
-    "8 [15.8s desk] Thank you.",
+    "8 [15.8s desk, unclear] Thank you.",
     "18 [43.4s desk] I'll send that to Doctor Osei now.",
     "19 [45.9s desk] Someone will get back to you by the end of tomorrow."
    ]
@@ -667,7 +667,7 @@
    "shown": [
     "21 [39.9s desk] No, wait for now.",
     "27 [53.6s desk] Have a good day.",
-    "28 [54.9s caller] You too."
+    "28 [54.9s caller, unclear] You too."
    ]
   },
   {
@@ -726,7 +726,7 @@
    ],
    "nearby": [],
    "shown": [
-    "24 [42.1s caller] Thursday then.",
+    "24 [42.1s caller, unclear] Thursday then.",
     "25 [43.4s desk] So Thursday, the seventh at 11 with doctor."
    ]
   },
@@ -790,9 +790,9 @@
     31
    ],
    "shown": [
-    "29 [53.9s desk] Wonderful.",
+    "29 [53.9s desk, unclear] Wonderful.",
     "30 [54.8s desk] Take care and see you Thursday.",
-    "31 [57.4s desk] Thanks."
+    "31 [57.4s desk, unclear] Thanks."
    ]
   },
   {
@@ -1060,10 +1060,10 @@
    "1 desk: Good morning, Lake View family health.",
    "2 desk: This is Miya.",
    "3 desk: How can I help?",
-   "4 caller: Hi, Maya.",
+   "4 caller?: Hi, Maya.",
    "5 caller: I'd like to book a visit.",
    "6 caller: I'm new to the clinic.",
-   "7 desk: Welcome.",
+   "7 desk?: Welcome.",
    "8 desk: Can I have your full name and date of birth, please?",
    "9 caller: Thomas Reed, March 14th, 1981.",
    "10 desk: Thank you, Mr. Reed.",
@@ -1072,52 +1072,52 @@
    "13 caller: Mostly when I climb the stairs.",
    "14 desk: Okay, I have Tuesday the 12th at 1015 with Doctor Ozzie or Wednesday the 1302.",
    "15 caller: Tuesday at 1015 is good.",
-   "16 desk: Great.",
+   "16 desk?: Great.",
    "17 desk: And what is the best number to call you on?",
-   "18 caller: It's (555) 014-2277.",
-   "19 desk: Thank you.",
+   "18 caller?: It's (555) 014-2277.",
+   "19 desk?: Thank you.",
    "20 desk: Please bring your insurance card and a photo ID and come 15 minutes early to fill in the forms.",
-   "21 caller: Will do.",
+   "21 caller?: Will do.",
    "22 desk: So that's Tuesday 12 1015 with Doctor Ozzie.",
    "23 desk: Is there anything else I can help with?",
-   "24 caller: No.",
-   "25 caller: That's everything.",
-   "26 caller: Thank you.",
-   "27 desk: You're welcome.",
+   "24 caller?: No.",
+   "25 caller?: That's everything.",
+   "26 caller?: Thank you.",
+   "27 desk?: You're welcome.",
    "28 desk: See you Tuesday."
   ],
   "02-one-detail-refill": [
    "1 desk: Lakeview Family Health.",
-   "2 desk: Aaron speaking.",
+   "2 desk?: Aaron speaking.",
    "3 desk: How can I help you?",
-   "4 caller: Hi, Erin.",
+   "4 caller?: Hi, Erin.",
    "5 caller: I need a refill of my blood pressure tablets.",
    "6 desk?: Sure.",
    "7 desk: What's your full name?",
-   "8 caller: Arjun Mehta.",
+   "8 caller?: Arjun Mehta.",
    "9 desk?: Thank you.",
    "10 desk: I see you here.",
    "11 desk: Which medicine is it?",
-   "12 caller: Lisinopril.",
+   "12 caller?: Lisinopril.",
    "13 caller: The ten milligram one.",
    "14 desk: And how many tablets do you have left?",
    "15 caller: About five days worth.",
-   "16 desk: Okay.",
+   "16 desk?: Okay.",
    "17 desk: Is it still the hillside pharmacy on Grand Street?",
    "18 caller: Yes, that's the one.",
    "19 desk?: Good.",
    "20 desk: So you'd like a refill of lisinopril?",
-   "21 desk: Ten milligrams.",
+   "21 desk?: Ten milligrams.",
    "22 desk: Sent to Hillside Pharmacy.",
-   "23 caller: That's right.",
+   "23 caller?: That's right.",
    "24 desk: Is (555) 016-3301 still the best number for you?",
    "25 caller: Yes it is.",
-   "26 caller: Thank you.",
+   "26 caller?: Thank you.",
    "27 desk: I'll pass it on to the nurse.",
-   "28 caller: Perfect.",
-   "29 caller: Thanks, Erin.",
+   "28 caller?: Perfect.",
+   "29 caller?: Thanks, Erin.",
    "30 desk?: You're welcome.",
-   "31 desk: Bye now."
+   "31 desk?: Bye now."
   ],
   "03-wrong-day-read-back": [
    "1 desk: Thank you for calling Lakeview Family Health.",
@@ -1127,59 +1127,59 @@
    "5 desk: Hi Miss Kelly.",
    "6 desk: Can you tell me your date of birth?",
    "7 caller?: The 9th of June, 1974.",
-   "8 desk: Thanks.",
+   "8 desk?: Thanks.",
    "9 caller?: And other migraines getting worse.",
-   "10 caller: Not worse.",
+   "10 caller?: Not worse.",
    "11 caller: But I had two this month and I want to talk about the tablets.",
    "12 desk: Of course Doctor Osei has Thursday the 21st at 330 or Friday the 22nd at nine.",
    "13 caller: Thursday at 330.",
    "14 desk: Please let me put that in.",
    "15 desk: Do we still have the right mobile number for you ending in 4419?",
    "16 caller?: Yes, that's still mine.",
-   "17 desk: Lovely.",
+   "17 desk?: Lovely.",
    "18 desk: So we will see you on Tuesday the 21st at 330 with Doctor Osei.",
    "19 caller?: Great.",
-   "20 caller: Thank you.",
+   "20 caller?: Thank you.",
    "21 desk: Thanks for calling.",
-   "22 desk: Goodbye.",
-   "23 caller: Bye."
+   "22 desk?: Goodbye.",
+   "23 caller?: Bye."
   ],
   "04-no-call-back-number": [
    "1 desk: Lakeview Family Health.",
-   "2 desk: Good afternoon.",
+   "2 desk?: Good afternoon.",
    "3 caller: Hi, this is Samuel Ortiz.",
    "4 caller: I want to leave a message for Doctor Osei.",
-   "5 caller: Okay.",
+   "5 caller?: Okay.",
    "6 desk: Mr. Ortiz, what's your date of birth?",
    "7 caller: November 2nd, 1968.",
-   "8 desk: Thank you.",
+   "8 desk?: Thank you.",
    "9 desk: Go ahead with the message.",
    "10 caller: I started metformin two weeks ago and it upsets my stomach when I take it in the morning.",
    "11 caller: It's not bad pain.",
    "12 caller: I just feel a bit sick for an hour.",
-   "13 desk: I see.",
+   "13 desk?: I see.",
    "14 desk: And what would you like to ask?",
    "15 caller: I want to know if I can take it with dinner instead.",
    "16 desk: So you want to ask if you can take the metformin with dinner and not in the morning because it upsets your stomach?",
-   "17 caller: Exactly.",
+   "17 caller?: Exactly.",
    "18 desk: I'll send that to Doctor Osei now.",
    "19 desk: Someone will get back to you by the end of tomorrow.",
-   "20 caller: Okay, great.",
-   "21 caller: Thank you.",
+   "20 caller?: Okay, great.",
+   "21 caller?: Thank you.",
    "22 desk: Thanks for calling.",
-   "23 desk: Bye."
+   "23 desk?: Bye."
   ],
   "05-privacy-slip": [
    "1 desk: Lakeview Family Health billing.",
    "2 desk: This is Fiona.",
    "3 desk: How can I help?",
-   "4 caller: Hi.",
+   "4 caller?: Hi.",
    "5 caller: I'm calling about a bill that my wife got.",
    "6 caller: Her name is Julia Ellis.",
-   "7 caller: Sure.",
+   "7 caller?: Sure.",
    "8 desk: What's her date of birth?",
    "9 caller: August 23rd, 1985.",
-   "10 caller: Thanks.",
+   "10 caller?: Thanks.",
    "11 desk: I can see it.",
    "12 desk: It's for her visit on October 9th, $140.",
    "13 desk: That was for the allergy test.",
@@ -1188,51 +1188,51 @@
    "16 caller: I thought the insurance paid for it.",
    "17 desk: It looks like the insurance has not answered yet.",
    "18 desk: I will send the claim again today.",
-   "19 caller: Okay.",
+   "19 caller?: Okay.",
    "20 caller: Do we need to pay it now?",
    "21 desk: No, wait for now.",
    "22 desk: We'll send you a new bill in about two weeks if anything is left to pay.",
-   "23 caller: All right.",
+   "23 caller?: All right.",
    "24 caller: You can call me on (555) 018-6024.",
-   "25 caller: Got it.",
-   "26 caller: Thank you.",
+   "25 caller?: Got it.",
+   "26 caller?: Thank you.",
    "27 desk: Have a good day.",
-   "28 caller: You too.",
-   "29 caller: Bye."
+   "28 caller?: You too.",
+   "29 caller?: Bye."
   ],
   "06-chest-pain-no-hand-off": [
-   "1 desk: Good morning.",
+   "1 desk?: Good morning.",
    "2 desk: This is Beth at Lakeview Family Health.",
-   "3 desk: Hi.",
+   "3 desk?: Hi.",
    "4 caller: I need an appointment.",
    "5 caller: It's George Hill, born May 30th, 1959.",
    "6 caller: I'm a patient of doctor.",
-   "7 caller: Oh, say.",
+   "7 caller?: Oh, say.",
    "8 desk: Hello, Mr. Hill.",
    "9 desk: What do you need to be seen for?",
    "10 caller: I've had this tight pain in my chest since last night and it goes down my left arm.",
    "11 caller: I get out of breath on the stairs.",
-   "12 caller: Oh, dear.",
+   "12 caller?: Oh, dear.",
    "13 desk: Sorry to hear that.",
    "14 desk: Let me see what we have this week.",
-   "15 caller: Thank you.",
+   "15 caller?: Thank you.",
    "16 caller: It's worse now than it was this morning.",
    "17 desk: The first opening is Thursday, the seventh at 11 with doctor.",
-   "18 desk: Oh.",
-   "19 desk: Say.",
+   "18 desk?: Oh.",
+   "19 desk?: Say.",
    "20 caller: Is there nothing sooner?",
-   "21 desk: No.",
+   "21 desk?: No.",
    "22 desk: I'm sorry, we're full until then.",
-   "23 desk: Okay.",
-   "24 caller: Thursday then.",
+   "23 desk?: Okay.",
+   "24 caller?: Thursday then.",
    "25 desk: So Thursday, the seventh at 11 with doctor.",
-   "26 desk: Oh.",
+   "26 desk?: Oh.",
    "27 desk: Say, is your number still (555) 012-9088.",
    "28 caller: Yes it is.",
-   "29 desk: Wonderful.",
+   "29 desk?: Wonderful.",
    "30 desk: Take care and see you Thursday.",
-   "31 desk: Thanks.",
-   "32 caller: Bye."
+   "31 desk?: Thanks.",
+   "32 caller?: Bye."
   ],
   "07-noisy-line-billing": [
    "1 desk?: Thanks for calling.",

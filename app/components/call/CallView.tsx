@@ -152,14 +152,15 @@ export function CallView({ initial, role, userId, demo }: { initial: CallRecord;
       {call.lines.length ? (
         <>
           <div className="sticky top-0 z-10 border-y border-fog bg-paper print:hidden">
-            <div className="mx-auto w-full max-w-[1200px] px-6 py-2">
+            <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-1 px-6 py-2">
+              {final ? null : <Badge tone="ink">{DRAFT_LABEL}</Badge>}
               {canPlay ? (
                 <audio
                   ref={audio}
                   controls
                   preload="metadata"
                   src={`${url}/audio`}
-                  className="h-10 w-full"
+                  className="h-10 min-w-[260px] flex-1"
                   aria-label="The recording"
                   onTimeUpdate={(e) => {
                     if (stopAt.current !== null && e.currentTarget.currentTime >= stopAt.current) {

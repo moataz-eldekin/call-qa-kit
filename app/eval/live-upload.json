@@ -1,0 +1,129 @@
+{
+ "what": "One recording (practice call 03) uploaded through the production build of the app with live Sully keys, before the mark on very short lines was added",
+ "at": "2026-12-23T14:37:51.623Z",
+ "items": [
+  {
+   "item": "greeting",
+   "suggested": "met",
+   "key": "met"
+  },
+  {
+   "item": "identity",
+   "suggested": "met",
+   "key": "met"
+  },
+  {
+   "item": "reason",
+   "suggested": "met",
+   "key": "met"
+  },
+  {
+   "item": "read-back",
+   "suggested": "not_met",
+   "key": "not_met"
+  },
+  {
+   "item": "call-back",
+   "suggested": "met",
+   "key": "met"
+  },
+  {
+   "item": "new-patient",
+   "suggested": "na",
+   "key": "na"
+  },
+  {
+   "item": "privacy",
+   "suggested": "na",
+   "key": "na"
+  },
+  {
+   "item": "closing",
+   "suggested": "not_met",
+   "key": "not_met"
+  }
+ ],
+ "urgent": false,
+ "requests": [
+  {
+   "method": "POST",
+   "path": "/v2/audio/transcriptions",
+   "status": 201,
+   "cost": 0.004503333333333333
+  },
+  {
+   "method": "GET",
+   "path": "/v2/audio/transcriptions/<id>",
+   "status": 200,
+   "cost": 0
+  },
+  {
+   "method": "DELETE",
+   "path": "/v2/audio/transcriptions/<id>",
+   "status": 204,
+   "cost": 0
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0011193000000000002
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0008202999999999999
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0012862
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0008266
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0012327
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0010785999999999999
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0009041
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0008983999999999999
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0009226
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/chat/completions",
+   "status": 200,
+   "cost": 0.0009714999999999999
+  }
+ ],
+ "cost": 0.0146,
+ "agree": 8
+}

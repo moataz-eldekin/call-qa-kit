@@ -16,7 +16,7 @@ function next(c: CallRecord): string {
   if (isRunning(c)) return "Sully is working on it";
   if (c.state === "failed") return "The transcription failed. Open it to try again";
   if (!c.whoBy) return "Say who is who";
-  if (isFinal(c)) return `Reviewed by ${c.finished!.by}`;
+  if (isFinal(c)) return `by ${c.finished!.by}`;
   const left = leftToConfirm(c);
   return left ? `${left} of ${c.items.length + 1} to confirm` : "All confirmed. Finish the review";
 }

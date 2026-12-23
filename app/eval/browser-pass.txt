@@ -1,0 +1,85 @@
+Browser pass on the production build, December 23, 2026. Playwright with Chromium.
+== Demo mode (saved replies) ==
+ok   from / to login
+ok   wrong password is refused
+ok   home after login
+ok   Tell someone now is first
+ok   no score in the list
+ok   draft label
+ok   no percent on draft
+ok   we did not find this
+ok   nobody failed to
+ok   Finish is off
+ok   plays at that second
+ok   stops after the line
+ok   draft csv
+ok   draft json
+ok   draft print
+ok   8 items
+ok   draft after 1
+ok   draft after 2
+ok   draft after 3
+ok   draft after 4
+ok   draft after 5
+ok   draft after 6
+ok   draft after 7
+ok   draft after 8
+ok   still a draft before Finish
+ok   final has a total
+ok   final csv
+ok   final print
+ok   team page
+ok   staff sees 1 call
+ok   staff reply
+ok   staff has no change buttons
+ok   staff cannot read another call
+ok   staff cannot open team
+ok   the other colleague sees nothing
+ok   a change makes it a draft again
+ok   staff loses it
+ok   speakers swapped, items need a person
+ok   typed text survives a reload
+ok   checklist saved
+ok   no unsaved mark
+ok   new checklist
+ok   people
+ok   admin reads only
+ok   375 px /
+ok   375 px /calls/new
+ok   375 px /calls/c3827
+ok   375 px /calls/35e12
+ok   375 px /team
+ok   375 px /checklists
+ok   375 px /print/c3827
+ok   375 px editor
+ok   focus is visible
+ok   no page errors
+54 ok, 0 failed
+== Failures (a fake Sully server on the same computer) ==
+ok   no consent is refused, title kept
+ok   a file that is not audio is refused
+ok   one transcription, deleted at Sully
+ok   10 M1 calls, no retry
+ok   two items need a person
+ok   needs a person has no Agree
+ok   urgent on an upload
+ok   asking again sends only what is missing
+ok   failed save: text kept, not confirmed, buttons work
+ok   failed save: text survives a reload
+ok   no connection: text kept
+ok   then it saves, with the note
+ok   slow save: this card waits, the next one is free
+ok   slow save: an older copy does not undo the other card
+ok   text typed during the save is kept
+ok   a save that never answers ends by itself, text kept
+ok   lost answer: shown as saved, no error
+ok   old tab: told, and the first answer stays
+ok   old tab: the typed note is still there
+ok   who speaks failed: a person says it
+ok   M1 down: every item needs a person, still a draft
+ok   order: tell someone now, then not checked, then the rest
+ok   transcribe again works, once
+ok   recording deleted, review stays
+ok   call deleted
+ok   no page errors
+26 ok, 0 failed

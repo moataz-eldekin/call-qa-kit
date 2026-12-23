@@ -73,6 +73,7 @@ export function readWho(reply: string, lines: Line[]): Line[] | undefined {
     if (oneVoice) return { ...rest, who, unclear: "Sully heard only one voice on this call. This is a reading of the words." };
     if (noHelp) return { ...rest, who, unclear: "The voices do not tell the front desk and the caller apart. This is a reading of the words." };
     if (who !== usual.get(l.voice)) return { ...rest, who, unclear: "The voice and the words point to different people." };
+    if (l.to - l.from <= 2) return { ...rest, who, unclear: "Very short line." };
     return { ...rest, who };
   });
   return out.some((l) => l.who === "desk") && out.some((l) => l.who === "caller") ? out : undefined;

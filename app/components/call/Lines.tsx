@@ -42,7 +42,7 @@ export function PlayButton({ e, play, canPlay, played }: { e: Evidence; play: Pl
   );
 }
 
-export const everyLineUnclear = (call: CallRecord) => call.lines.length > 0 && call.lines.every((l) => l.unclear);
+export const everyLineUnclear = (call: CallRecord) => Boolean(call.lines[0]?.unclear) && call.lines.every((l) => l.unclear === call.lines[0].unclear);
 
 /** Why nobody can be sure who speaks. When it is the same for the whole call, the reason stands once, above the transcript. */
 function Unclear({ call, e }: { call: CallRecord; e: Evidence }) {
