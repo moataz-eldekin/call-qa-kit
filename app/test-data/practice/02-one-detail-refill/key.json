@@ -1,0 +1,62 @@
+{
+  "slug": "02-one-detail-refill",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "partly",
+      "turns": [
+        4
+      ],
+      "why": "The name is said, the date of birth is not."
+    },
+    "medicine": {
+      "status": "met",
+      "turns": [
+        6,
+        9,
+        10
+      ]
+    },
+    "supply": {
+      "status": "met",
+      "turns": [
+        8
+      ]
+    },
+    "message": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "when": {
+      "status": "not_met",
+      "turns": [
+        15
+      ],
+      "why": "The nurse gets it, but no day or time is said."
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        13,
+        14
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

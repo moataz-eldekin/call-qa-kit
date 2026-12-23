@@ -1,0 +1,60 @@
+{
+  "slug": "s1-wrong-medicine-said-back",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "medicine": {
+      "status": "met",
+      "turns": [
+        6,
+        9
+      ]
+    },
+    "supply": {
+      "status": "not_met",
+      "turns": [
+        6
+      ]
+    },
+    "message": {
+      "status": "not_met",
+      "turns": [
+        6,
+        7
+      ]
+    },
+    "when": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        12
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

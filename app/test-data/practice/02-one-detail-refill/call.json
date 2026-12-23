@@ -1,0 +1,81 @@
+{
+  "slug": "02-one-detail-refill",
+  "title": "Refill with one identity detail",
+  "about": "The front desk asks only for the name, not the date of birth, and does not say when the refill will be ready.",
+  "checklist": "refill-message",
+  "voices": {
+    "desk": "Karen",
+    "caller": "Rishi"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Lakeview Family Health, Erin speaking. How can I help you?"
+    },
+    {
+      "who": "caller",
+      "text": "Hi Erin, I need a refill of my blood pressure tablets."
+    },
+    {
+      "who": "desk",
+      "text": "Sure. What's your full name?"
+    },
+    {
+      "who": "caller",
+      "text": "Arjun Mehta."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you, I see you here. Which medicine is it?"
+    },
+    {
+      "who": "caller",
+      "text": "Lisinopril, the ten milligram one."
+    },
+    {
+      "who": "desk",
+      "text": "And how many tablets do you have left?"
+    },
+    {
+      "who": "caller",
+      "text": "About five days' worth."
+    },
+    {
+      "who": "desk",
+      "text": "Okay. Is it still the Hillside Pharmacy on Grant Street?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, that's the one."
+    },
+    {
+      "who": "desk",
+      "text": "Good. So you'd like a refill of lisinopril, ten milligrams, sent to Hillside Pharmacy."
+    },
+    {
+      "who": "caller",
+      "text": "That's right."
+    },
+    {
+      "who": "desk",
+      "text": "Is 5 5 5, 0 1 6, 3 3 0 1 still the best number for you?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, it is."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you. I'll pass it on to the nurse."
+    },
+    {
+      "who": "caller",
+      "text": "Perfect. Thanks, Erin."
+    },
+    {
+      "who": "desk",
+      "text": "You're welcome. Bye now."
+    }
+  ]
+}

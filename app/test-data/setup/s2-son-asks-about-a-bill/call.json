@@ -1,0 +1,53 @@
+{
+  "slug": "s2-son-asks-about-a-bill",
+  "title": "Set-up: a son asks about a bill",
+  "about": "Used while building. The front desk does not share the bill with the son.",
+  "checklist": "billing",
+  "voices": {
+    "desk": "Daniel",
+    "caller": "Karen"
+  },
+  "line": "phone",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Birch Lane Medical."
+    },
+    {
+      "who": "caller",
+      "text": "Hi, I want to ask about my mother's bill. She's Ruth Cole, born on the second of May, nineteen forty nine."
+    },
+    {
+      "who": "desk",
+      "text": "Are you on her list of people we may talk to?"
+    },
+    {
+      "who": "caller",
+      "text": "I don't think so."
+    },
+    {
+      "who": "desk",
+      "text": "Then I'm sorry, I can't tell you anything about her bill. She can call us herself, or sign a form at the desk."
+    },
+    {
+      "who": "caller",
+      "text": "It's the one for ninety dollars. Can you at least say why it's so high?"
+    },
+    {
+      "who": "desk",
+      "text": "I'm sorry, no. Please ask her to call us."
+    },
+    {
+      "who": "caller",
+      "text": "Okay, she'll call you."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you. Anything else?"
+    },
+    {
+      "who": "caller",
+      "text": "No. Bye."
+    }
+  ]
+}

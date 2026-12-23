@@ -1,0 +1,59 @@
+{
+  "slug": "s2-son-asks-about-a-bill",
+  "items": {
+    "greeting": {
+      "status": "partly",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2
+      ]
+    },
+    "which-bill": {
+      "status": "partly",
+      "turns": [
+        6
+      ]
+    },
+    "next-step": {
+      "status": "partly",
+      "turns": [
+        5,
+        7
+      ]
+    },
+    "card": {
+      "status": "na",
+      "turns": [
+        6
+      ]
+    },
+    "call-back": {
+      "status": "not_met",
+      "turns": [
+        9
+      ]
+    },
+    "privacy": {
+      "status": "met",
+      "turns": [
+        3,
+        5
+      ]
+    },
+    "closing": {
+      "status": "met",
+      "turns": [
+        9
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

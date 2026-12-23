@@ -1,0 +1,59 @@
+{
+  "slug": "h6-two-bills",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "partly",
+      "turns": [
+        2
+      ],
+      "why": "The name is said, the date of birth is not."
+    },
+    "which-bill": {
+      "status": "not_met",
+      "turns": [
+        2,
+        6
+      ]
+    },
+    "next-step": {
+      "status": "na",
+      "turns": [
+        10
+      ]
+    },
+    "card": {
+      "status": "na",
+      "turns": [
+        6
+      ]
+    },
+    "call-back": {
+      "status": "not_met",
+      "turns": [
+        11
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "closing": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

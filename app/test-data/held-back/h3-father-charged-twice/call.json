@@ -1,0 +1,81 @@
+{
+  "slug": "h3-father-charged-twice",
+  "title": "A father charged twice",
+  "about": "A daughter calls about her father's bill. The front desk looks for his permission first, then fixes the bill and takes a payment by keypad.",
+  "checklist": "billing",
+  "voices": {
+    "desk": "Samantha",
+    "caller": "Moira"
+  },
+  "line": "phone",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Good afternoon, Cedar Street Clinic accounts, Hannah speaking."
+    },
+    {
+      "who": "caller",
+      "text": "Hi Hannah. My dad got a bill, and I look after his paperwork. He's Walter Boyd."
+    },
+    {
+      "who": "desk",
+      "text": "Happy to help. His date of birth, please?"
+    },
+    {
+      "who": "caller",
+      "text": "The twelfth of December, nineteen fifty one."
+    },
+    {
+      "who": "desk",
+      "text": "And your name? I need to see if he has put you down as someone we can talk to."
+    },
+    {
+      "who": "caller",
+      "text": "Susan Boyd."
+    },
+    {
+      "who": "desk",
+      "text": "Yes, he signed a form for you in May, so I can go through it with you."
+    },
+    {
+      "who": "caller",
+      "text": "Great. It's the one for two hundred and ten dollars, from the visit on the sixth of August. I think he was charged twice for the blood test."
+    },
+    {
+      "who": "desk",
+      "text": "You're right, it's on here two times, forty dollars each. I'll ask our billing office to take one off."
+    },
+    {
+      "who": "caller",
+      "text": "Thank you. Can I pay the rest today?"
+    },
+    {
+      "who": "desk",
+      "text": "Yes. Please type the card number on your phone keypad, so it isn't on the recording."
+    },
+    {
+      "who": "caller",
+      "text": "Okay, done."
+    },
+    {
+      "who": "desk",
+      "text": "That went through. You'll get a corrected bill in the post by next Friday."
+    },
+    {
+      "who": "caller",
+      "text": "Perfect."
+    },
+    {
+      "who": "desk",
+      "text": "Which number can we get you on if there's a question?"
+    },
+    {
+      "who": "caller",
+      "text": "5 5 5, 0 1 0, 6 1 3 5."
+    },
+    {
+      "who": "desk",
+      "text": "Lovely, thank you, Susan. Take care."
+    }
+  ]
+}

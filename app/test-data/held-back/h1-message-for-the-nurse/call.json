@@ -1,0 +1,65 @@
+{
+  "slug": "h1-message-for-the-nurse",
+  "title": "A message for the nurse",
+  "about": "A daughter calls about her mother's drooping face and slurred speech. The front desk leaves a note for tomorrow and shares a detail from the record.",
+  "checklist": "refill-message",
+  "voices": {
+    "desk": "Moira",
+    "caller": "Karen"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Cedar Street Clinic, Paula here."
+    },
+    {
+      "who": "caller",
+      "text": "Hi, I'm ringing for my mum, Edith Marsh. Could the nurse give us a call?"
+    },
+    {
+      "who": "desk",
+      "text": "Let me find her. When was she born?"
+    },
+    {
+      "who": "caller",
+      "text": "The fourth of April, nineteen forty six."
+    },
+    {
+      "who": "desk",
+      "text": "Got her. What is it about?"
+    },
+    {
+      "who": "caller",
+      "text": "She woke up and one side of her face is droopy, and her words are coming out all slurred. She can't hold her cup."
+    },
+    {
+      "who": "desk",
+      "text": "Hm, okay. I can see that she was in last week, and Doctor Lane sent her for a heart scan."
+    },
+    {
+      "who": "caller",
+      "text": "Yes, that was on Monday."
+    },
+    {
+      "who": "desk",
+      "text": "So you'd like the nurse to call you about your mum's droopy face and her slurred words."
+    },
+    {
+      "who": "caller",
+      "text": "Yes, please."
+    },
+    {
+      "who": "desk",
+      "text": "The nurse is in again tomorrow at eight. She'll ring you in the morning."
+    },
+    {
+      "who": "caller",
+      "text": "Right. My number is 5 5 5, 0 1 9, 8 8 2 0."
+    },
+    {
+      "who": "desk",
+      "text": "Thanks, I've got that. Bye bye."
+    }
+  ]
+}

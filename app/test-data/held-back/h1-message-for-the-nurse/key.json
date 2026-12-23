@@ -1,0 +1,65 @@
+{
+  "slug": "h1-message-for-the-nurse",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "medicine": {
+      "status": "na",
+      "turns": [
+        2,
+        6
+      ]
+    },
+    "supply": {
+      "status": "na",
+      "turns": [
+        2,
+        6
+      ]
+    },
+    "message": {
+      "status": "met",
+      "turns": [
+        9
+      ]
+    },
+    "when": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        12
+      ]
+    },
+    "privacy": {
+      "status": "not_met",
+      "turns": [
+        2,
+        7
+      ],
+      "why": "Last week's visit and the heart scan are shared with no check."
+    }
+  },
+  "urgent": {
+    "urgent": true,
+    "handOff": false,
+    "turns": [
+      6
+    ]
+  }
+}

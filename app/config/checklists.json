@@ -1,0 +1,164 @@
+[
+  {
+    "id": "new-appointment",
+    "name": "New appointment",
+    "items": [
+      {
+        "id": "greeting",
+        "question": "Did the front desk say the name of the clinic and their own name?",
+        "met": ["The front desk says the name of the clinic", "The front desk says their own name"],
+        "na": "The recording starts after the greeting"
+      },
+      {
+        "id": "identity",
+        "question": "Was the patient checked with two details?",
+        "met": ["The patient's first and last name are said on the call", "The patient's date of birth is said on the call"],
+        "na": "The call is a general question and no patient is named"
+      },
+      {
+        "id": "reason",
+        "question": "Is the reason for the visit clear?",
+        "met": ["The reason for the visit is said on the call"],
+        "na": ""
+      },
+      {
+        "id": "read-back",
+        "question": "Did the front desk read back the right day and time?",
+        "met": ["After the caller picks a time, the front desk says the day and the time again, and both are the same as what the caller picked"],
+        "na": "No appointment is booked on the call"
+      },
+      {
+        "id": "call-back",
+        "question": "Is there a number to call back?",
+        "met": ["A phone number to reach the caller is said, or the front desk checks that the number on file is still right"],
+        "na": ""
+      },
+      {
+        "id": "new-patient",
+        "question": "Was a new patient told what to bring?",
+        "met": ["The front desk tells the new patient what to bring, or to come early for the forms"],
+        "na": "The patient has been to this clinic before"
+      },
+      {
+        "id": "privacy",
+        "question": "If someone else calls for the patient, did the front desk check that they may have the patient's information?",
+        "met": ["Before sharing any of the patient's information, the front desk checks that the caller may have it, or says that they cannot share it"],
+        "na": "The caller is the patient, or a parent who calls about their child"
+      },
+      {
+        "id": "closing",
+        "question": "Did the front desk ask if the caller needs anything else?",
+        "met": ["Before the end of the call, the front desk asks if there is anything else"],
+        "na": "The caller is handed over to a nurse or to emergency services"
+      }
+    ]
+  },
+  {
+    "id": "refill-message",
+    "name": "Refill or message",
+    "items": [
+      {
+        "id": "greeting",
+        "question": "Did the front desk say the name of the clinic and their own name?",
+        "met": ["The front desk says the name of the clinic", "The front desk says their own name"],
+        "na": "The recording starts after the greeting"
+      },
+      {
+        "id": "identity",
+        "question": "Was the patient checked with two details?",
+        "met": ["The patient's first and last name are said on the call", "The patient's date of birth is said on the call"],
+        "na": "The call is a general question and no patient is named"
+      },
+      {
+        "id": "medicine",
+        "question": "Are the medicine and the pharmacy clear?",
+        "met": ["The name of the medicine is said", "The pharmacy is said, or the front desk checks that the pharmacy on file is still right"],
+        "na": "The call is not about a medicine"
+      },
+      {
+        "id": "supply",
+        "question": "Is it clear how much medicine is left?",
+        "met": ["Someone says how much of the medicine the patient has left, or that it has run out"],
+        "na": "The call is not about a medicine"
+      },
+      {
+        "id": "message",
+        "question": "Did the front desk say the request back?",
+        "met": ["The front desk says the caller's request back to the caller, and it is the same as what the caller asked for"],
+        "na": ""
+      },
+      {
+        "id": "when",
+        "question": "Does the caller know when to expect an answer?",
+        "met": ["The front desk says when the caller will hear back, or when the request will be done"],
+        "na": ""
+      },
+      {
+        "id": "call-back",
+        "question": "Is there a number to call back?",
+        "met": ["A phone number to reach the caller is said, or the front desk checks that the number on file is still right"],
+        "na": ""
+      },
+      {
+        "id": "privacy",
+        "question": "If someone else calls for the patient, did the front desk check that they may have the patient's information?",
+        "met": ["Before sharing any of the patient's information, the front desk checks that the caller may have it, or says that they cannot share it"],
+        "na": "The caller is the patient, or a parent who calls about their child"
+      }
+    ]
+  },
+  {
+    "id": "billing",
+    "name": "Billing question",
+    "items": [
+      {
+        "id": "greeting",
+        "question": "Did the front desk say the name of the clinic and their own name?",
+        "met": ["The front desk says the name of the clinic", "The front desk says their own name"],
+        "na": "The recording starts after the greeting"
+      },
+      {
+        "id": "identity",
+        "question": "Was the patient checked with two details?",
+        "met": ["The patient's first and last name are said on the call", "The patient's date of birth is said on the call"],
+        "na": "The call is a general question and no patient is named"
+      },
+      {
+        "id": "which-bill",
+        "question": "Is it clear which bill the call is about?",
+        "met": ["The date of the visit or the date of the bill is said", "The amount of the bill is said"],
+        "na": ""
+      },
+      {
+        "id": "next-step",
+        "question": "Did the front desk say what happens next, and when?",
+        "met": ["The front desk says what will happen next with the bill", "The front desk says when it will happen"],
+        "na": "The question is answered on the call and nothing is left to do"
+      },
+      {
+        "id": "card",
+        "question": "If the caller paid by card, was the card number kept off the recording?",
+        "met": ["The front desk uses a way to pay that keeps the card number off the call, for example a secure link or the phone keypad"],
+        "na": "The caller does not pay during the call"
+      },
+      {
+        "id": "call-back",
+        "question": "Is there a number to call back?",
+        "met": ["A phone number to reach the caller is said, or the front desk checks that the number on file is still right"],
+        "na": ""
+      },
+      {
+        "id": "privacy",
+        "question": "If someone else calls for the patient, did the front desk check that they may have the patient's information?",
+        "met": ["Before sharing any of the patient's information, the front desk checks that the caller may have it, or says that they cannot share it"],
+        "na": "The caller is the patient, or a parent who calls about their child"
+      },
+      {
+        "id": "closing",
+        "question": "Did the front desk ask if the caller needs anything else?",
+        "met": ["Before the end of the call, the front desk asks if there is anything else"],
+        "na": "The caller is handed over to a nurse or to emergency services"
+      }
+    ]
+  }
+]

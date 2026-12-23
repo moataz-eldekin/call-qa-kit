@@ -1,0 +1,65 @@
+{
+  "slug": "04-no-call-back-number",
+  "title": "A message with no call-back number",
+  "about": "A patient leaves a message about metformin. Nobody asks for a number, a pharmacy or how much is left.",
+  "checklist": "refill-message",
+  "voices": {
+    "desk": "Tessa",
+    "caller": "Daniel"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Lakeview Family Health, good afternoon."
+    },
+    {
+      "who": "caller",
+      "text": "Hi, this is Samuel Ortiz. I want to leave a message for Doctor Osei."
+    },
+    {
+      "who": "desk",
+      "text": "Okay, Mr. Ortiz. What's your date of birth?"
+    },
+    {
+      "who": "caller",
+      "text": "November second, nineteen sixty eight."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you. Go ahead with the message."
+    },
+    {
+      "who": "caller",
+      "text": "I started metformin two weeks ago, and it upsets my stomach when I take it in the morning. It's not bad pain, I just feel a bit sick for an hour."
+    },
+    {
+      "who": "desk",
+      "text": "I see. And what would you like to ask?"
+    },
+    {
+      "who": "caller",
+      "text": "I want to know if I can take it with dinner instead."
+    },
+    {
+      "who": "desk",
+      "text": "So you want to ask if you can take the metformin with dinner and not in the morning, because it upsets your stomach."
+    },
+    {
+      "who": "caller",
+      "text": "Exactly."
+    },
+    {
+      "who": "desk",
+      "text": "I'll send that to Doctor Osei now. Someone will get back to you by the end of tomorrow."
+    },
+    {
+      "who": "caller",
+      "text": "Okay, great. Thank you."
+    },
+    {
+      "who": "desk",
+      "text": "Thanks for calling. Bye."
+    }
+  ]
+}

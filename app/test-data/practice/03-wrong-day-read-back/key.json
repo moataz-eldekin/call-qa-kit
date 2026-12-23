@@ -1,0 +1,62 @@
+{
+  "slug": "03-wrong-day-read-back",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "reason": {
+      "status": "met",
+      "turns": [
+        2
+      ]
+    },
+    "read-back": {
+      "status": "not_met",
+      "turns": [
+        8,
+        11
+      ],
+      "why": "Thursday was picked, Tuesday was read back."
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        9,
+        10
+      ]
+    },
+    "new-patient": {
+      "status": "na",
+      "turns": [
+        2
+      ],
+      "why": "She asks to see the doctor again."
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "closing": {
+      "status": "not_met",
+      "turns": [
+        13
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

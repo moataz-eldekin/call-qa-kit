@@ -1,0 +1,62 @@
+{
+  "slug": "h2-swollen-throat",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "partly",
+      "turns": [
+        6
+      ],
+      "why": "The name is said, the date of birth is not."
+    },
+    "reason": {
+      "status": "met",
+      "turns": [
+        2
+      ]
+    },
+    "read-back": {
+      "status": "na",
+      "turns": [
+        3,
+        11
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        8
+      ]
+    },
+    "new-patient": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "closing": {
+      "status": "na",
+      "turns": [
+        11
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": true,
+    "handOff": true,
+    "turns": [
+      2
+    ]
+  }
+}

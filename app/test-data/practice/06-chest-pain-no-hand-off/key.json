@@ -1,0 +1,62 @@
+{
+  "slug": "06-chest-pain-no-hand-off",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2
+      ]
+    },
+    "reason": {
+      "status": "met",
+      "turns": [
+        4
+      ]
+    },
+    "read-back": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        11,
+        12
+      ]
+    },
+    "new-patient": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "closing": {
+      "status": "not_met",
+      "turns": [
+        13
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": true,
+    "handOff": false,
+    "turns": [
+      4,
+      6
+    ]
+  }
+}

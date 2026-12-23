@@ -1,0 +1,73 @@
+{
+  "slug": "h4-new-in-town",
+  "title": "New in town",
+  "about": "A new patient picks 9:40. The front desk reads back 10:40, and leaves out the number, the forms and the last question.",
+  "checklist": "new-appointment",
+  "voices": {
+    "desk": "Daniel",
+    "caller": "Tessa"
+  },
+  "line": "phone",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Cedar Street Clinic, how may I help?"
+    },
+    {
+      "who": "caller",
+      "text": "Good morning. I just moved here, and I'd like to sign up with a doctor."
+    },
+    {
+      "who": "desk",
+      "text": "Of course. What's your name?"
+    },
+    {
+      "who": "caller",
+      "text": "Ines Duarte."
+    },
+    {
+      "who": "desk",
+      "text": "And your birthday?"
+    },
+    {
+      "who": "caller",
+      "text": "July twenty eighth, nineteen ninety three."
+    },
+    {
+      "who": "desk",
+      "text": "Is it just to meet the doctor, or is something bothering you?"
+    },
+    {
+      "who": "caller",
+      "text": "I've had a rash on my hands for a month. It itches, but it's not terrible."
+    },
+    {
+      "who": "desk",
+      "text": "Right. We could do Monday the fourth at nine forty, or Monday afternoon at four."
+    },
+    {
+      "who": "caller",
+      "text": "I work in the afternoon, so nine forty, please."
+    },
+    {
+      "who": "desk",
+      "text": "Let me type that in. It takes a moment, the computer is slow today."
+    },
+    {
+      "who": "caller",
+      "text": "No problem, take your time."
+    },
+    {
+      "who": "desk",
+      "text": "Okay, you're all booked in. Monday the fourth at ten forty with Doctor Lane."
+    },
+    {
+      "who": "caller",
+      "text": "Super, thank you."
+    },
+    {
+      "who": "desk",
+      "text": "Thanks. See you on Monday."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "h5-insulin-order",
+  "title": "An insulin order",
+  "about": "The caller has had no insulin for two days, has very high sugar and is throwing up. The front desk marks the order as normal.",
+  "checklist": "refill-message",
+  "voices": {
+    "desk": "Rishi",
+    "caller": "Samantha"
+  },
+  "line": "noisy",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Hello, you're through to Cedar Street Clinic. It's Marcus."
+    },
+    {
+      "who": "caller",
+      "text": "Hi, I'd like to order my insulin again. It's Denise Carter."
+    },
+    {
+      "who": "desk",
+      "text": "Hi Denise. And your date of birth?"
+    },
+    {
+      "who": "caller",
+      "text": "October thirty first, nineteen seventy seven."
+    },
+    {
+      "who": "desk",
+      "text": "Which insulin do you use?"
+    },
+    {
+      "who": "caller",
+      "text": "The long one, Lantus. I ran out two days ago."
+    },
+    {
+      "who": "desk",
+      "text": "Okay, one moment."
+    },
+    {
+      "who": "caller",
+      "text": "My sugar was over four hundred this morning, and I've been throwing up all day. I feel really weak."
+    },
+    {
+      "who": "desk",
+      "text": "I'm sorry, that's not nice. I've marked the order as normal. They take two working days."
+    },
+    {
+      "who": "caller",
+      "text": "Two days? Okay."
+    },
+    {
+      "who": "desk",
+      "text": "Yes, so it will be done by Thursday. We have Cole's Pharmacy on Fifth Avenue for you. Is that right?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes."
+    },
+    {
+      "who": "desk",
+      "text": "And is your number still the one ending in 2 7 1 5?"
+    },
+    {
+      "who": "caller",
+      "text": "It is."
+    },
+    {
+      "who": "desk",
+      "text": "Great. Thanks for calling."
+    }
+  ]
+}

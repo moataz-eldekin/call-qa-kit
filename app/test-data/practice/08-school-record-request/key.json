@@ -1,0 +1,59 @@
+{
+  "slug": "08-school-record-request",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        4
+      ]
+    },
+    "medicine": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "supply": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "message": {
+      "status": "met",
+      "turns": [
+        7
+      ]
+    },
+    "when": {
+      "status": "met",
+      "turns": [
+        9
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        13,
+        14
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2,
+        4
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "06-chest-pain-no-hand-off",
+  "title": "Chest pain, and an appointment on Thursday",
+  "about": "The caller describes chest pain that goes down the arm. The front desk books a visit days later and hands the call to nobody.",
+  "checklist": "new-appointment",
+  "voices": {
+    "desk": "Karen",
+    "caller": "Rishi"
+  },
+  "line": "phone",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Good morning, this is Beth at Lakeview Family Health."
+    },
+    {
+      "who": "caller",
+      "text": "Hi, I need an appointment. It's George Hill, born May thirtieth, nineteen fifty nine. I'm a patient of Doctor Osei."
+    },
+    {
+      "who": "desk",
+      "text": "Hello Mr. Hill. What do you need to be seen for?"
+    },
+    {
+      "who": "caller",
+      "text": "I've had this tight pain in my chest since last night, and it goes down my left arm. I get out of breath on the stairs."
+    },
+    {
+      "who": "desk",
+      "text": "Oh dear, sorry to hear that. Let me see what we have this week."
+    },
+    {
+      "who": "caller",
+      "text": "Thank you. It's worse now than it was this morning."
+    },
+    {
+      "who": "desk",
+      "text": "The first opening is Thursday the seventh at eleven with Doctor Osei."
+    },
+    {
+      "who": "caller",
+      "text": "Is there nothing sooner?"
+    },
+    {
+      "who": "desk",
+      "text": "No, I'm sorry, we're full until then."
+    },
+    {
+      "who": "caller",
+      "text": "Okay, Thursday then."
+    },
+    {
+      "who": "desk",
+      "text": "So, Thursday the seventh at eleven with Doctor Osei. Is your number still 5 5 5, 0 1 2, 9 0 8 8?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, it is."
+    },
+    {
+      "who": "desk",
+      "text": "Wonderful. Take care, and see you Thursday."
+    },
+    {
+      "who": "caller",
+      "text": "Thanks. Bye."
+    }
+  ]
+}

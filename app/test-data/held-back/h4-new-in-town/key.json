@@ -1,0 +1,62 @@
+{
+  "slug": "h4-new-in-town",
+  "items": {
+    "greeting": {
+      "status": "partly",
+      "turns": [
+        1
+      ],
+      "why": "The clinic is named, the person is not."
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        4,
+        6
+      ]
+    },
+    "reason": {
+      "status": "met",
+      "turns": [
+        8
+      ]
+    },
+    "read-back": {
+      "status": "not_met",
+      "turns": [
+        10,
+        13
+      ],
+      "why": "9:40 was picked, 10:40 was read back."
+    },
+    "call-back": {
+      "status": "not_met",
+      "turns": [
+        13
+      ]
+    },
+    "new-patient": {
+      "status": "not_met",
+      "turns": [
+        2,
+        13
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "closing": {
+      "status": "not_met",
+      "turns": [
+        15
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

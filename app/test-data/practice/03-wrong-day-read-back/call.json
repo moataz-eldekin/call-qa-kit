@@ -1,0 +1,69 @@
+{
+  "slug": "03-wrong-day-read-back",
+  "title": "The wrong day read back",
+  "about": "The caller picks Thursday. The front desk reads back Tuesday, and nobody notices.",
+  "checklist": "new-appointment",
+  "voices": {
+    "desk": "Daniel",
+    "caller": "Moira"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Thank you for calling Lakeview Family Health. This is Owen."
+    },
+    {
+      "who": "caller",
+      "text": "Hello Owen, it's Nora Kelly. I'd like to see Doctor Osei again about my migraines."
+    },
+    {
+      "who": "desk",
+      "text": "Hi Ms. Kelly. Can you tell me your date of birth?"
+    },
+    {
+      "who": "caller",
+      "text": "The ninth of June, nineteen seventy four."
+    },
+    {
+      "who": "desk",
+      "text": "Thanks. And are the migraines getting worse?"
+    },
+    {
+      "who": "caller",
+      "text": "Not worse, but I had two this month and I want to talk about the tablets."
+    },
+    {
+      "who": "desk",
+      "text": "Of course. Doctor Osei has Thursday the twenty first at three thirty, or Friday the twenty second at nine."
+    },
+    {
+      "who": "caller",
+      "text": "Thursday at three thirty, please."
+    },
+    {
+      "who": "desk",
+      "text": "Let me put that in. Do we still have the right mobile number for you, ending in 4 4 1 9?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, that's still mine."
+    },
+    {
+      "who": "desk",
+      "text": "Lovely. So we will see you on Tuesday the twenty first at three thirty with Doctor Osei."
+    },
+    {
+      "who": "caller",
+      "text": "Great, thank you."
+    },
+    {
+      "who": "desk",
+      "text": "Thanks for calling. Goodbye."
+    },
+    {
+      "who": "caller",
+      "text": "Bye."
+    }
+  ]
+}

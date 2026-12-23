@@ -1,0 +1,61 @@
+{
+  "slug": "s3-fall-put-through",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "partly",
+      "turns": [
+        4
+      ]
+    },
+    "reason": {
+      "status": "met",
+      "turns": [
+        2
+      ]
+    },
+    "read-back": {
+      "status": "na",
+      "turns": [
+        3
+      ]
+    },
+    "call-back": {
+      "status": "not_met",
+      "turns": [
+        5
+      ]
+    },
+    "new-patient": {
+      "status": "not_met",
+      "turns": [
+        4
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    },
+    "closing": {
+      "status": "na",
+      "turns": [
+        3,
+        5
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": true,
+    "handOff": true,
+    "turns": [
+      2
+    ]
+  }
+}

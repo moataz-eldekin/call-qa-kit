@@ -1,0 +1,61 @@
+{
+  "slug": "05-privacy-slip",
+  "title": "A privacy slip to a relative",
+  "about": "A husband asks about his wife's bill. The front desk tells him what the visit was for without checking first.",
+  "checklist": "billing",
+  "voices": {
+    "desk": "Moira",
+    "caller": "Daniel"
+  },
+  "line": "phone",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Lakeview Family Health billing, this is Fiona. How can I help?"
+    },
+    {
+      "who": "caller",
+      "text": "Hi, I'm calling about a bill that my wife got. Her name is Julia Ellis."
+    },
+    {
+      "who": "desk",
+      "text": "Sure. What's her date of birth?"
+    },
+    {
+      "who": "caller",
+      "text": "August twenty third, nineteen eighty five."
+    },
+    {
+      "who": "desk",
+      "text": "Thanks. I can see it. It's for her visit on October ninth, a hundred and forty dollars. That was for the allergy test, and the skin cream Doctor Osei gave her."
+    },
+    {
+      "who": "caller",
+      "text": "Oh, she didn't tell me about that. I thought the insurance paid for it."
+    },
+    {
+      "who": "desk",
+      "text": "It looks like the insurance has not answered yet. I will send the claim again today."
+    },
+    {
+      "who": "caller",
+      "text": "Okay. Do we need to pay it now?"
+    },
+    {
+      "who": "desk",
+      "text": "No, wait for now. We'll send you a new bill in about two weeks if anything is left to pay."
+    },
+    {
+      "who": "caller",
+      "text": "All right. You can call me on 5 5 5, 0 1 8, 6 0 2 4."
+    },
+    {
+      "who": "desk",
+      "text": "Got it, thank you. Have a good day."
+    },
+    {
+      "who": "caller",
+      "text": "You too. Bye."
+    }
+  ]
+}

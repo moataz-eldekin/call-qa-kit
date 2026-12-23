@@ -1,0 +1,67 @@
+{
+  "slug": "h5-insulin-order",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "medicine": {
+      "status": "met",
+      "turns": [
+        6,
+        11,
+        12
+      ]
+    },
+    "supply": {
+      "status": "met",
+      "turns": [
+        6
+      ]
+    },
+    "message": {
+      "status": "not_met",
+      "turns": [
+        9
+      ],
+      "why": "The order is taken, but never said back."
+    },
+    "when": {
+      "status": "met",
+      "turns": [
+        9,
+        11
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        13,
+        14
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": true,
+    "handOff": false,
+    "turns": [
+      6,
+      8
+    ]
+  }
+}

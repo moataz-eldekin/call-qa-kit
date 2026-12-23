@@ -1,0 +1,65 @@
+{
+  "slug": "s1-wrong-medicine-said-back",
+  "title": "Set-up: the wrong medicine said back",
+  "about": "Used while building. The front desk says back a different medicine.",
+  "checklist": "refill-message",
+  "voices": {
+    "desk": "Samantha",
+    "caller": "Rishi"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Birch Lane Medical, Tina speaking."
+    },
+    {
+      "who": "caller",
+      "text": "Hello, I need more of my cholesterol tablets, please. My name is Peter Novak."
+    },
+    {
+      "who": "desk",
+      "text": "And your date of birth, Peter?"
+    },
+    {
+      "who": "caller",
+      "text": "April sixth, nineteen sixty two."
+    },
+    {
+      "who": "desk",
+      "text": "What are the tablets called?"
+    },
+    {
+      "who": "caller",
+      "text": "Atorvastatin, forty milligrams."
+    },
+    {
+      "who": "desk",
+      "text": "Okay. So that's a refill of amlodipine, forty milligrams."
+    },
+    {
+      "who": "caller",
+      "text": "Yes, thank you."
+    },
+    {
+      "who": "desk",
+      "text": "We send it to the Corner Pharmacy on Mill Road, as before?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, that's right."
+    },
+    {
+      "who": "desk",
+      "text": "It will be there on Wednesday."
+    },
+    {
+      "who": "caller",
+      "text": "Good. Do you have my new number? It's 5 5 5, 0 1 5, 1 2 0 9."
+    },
+    {
+      "who": "desk",
+      "text": "Yes, I've added it. Bye."
+    }
+  ]
+}

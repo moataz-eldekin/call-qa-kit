@@ -1,0 +1,60 @@
+{
+  "slug": "h3-father-charged-twice",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "which-bill": {
+      "status": "met",
+      "turns": [
+        8
+      ]
+    },
+    "next-step": {
+      "status": "met",
+      "turns": [
+        9,
+        13
+      ]
+    },
+    "card": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        16
+      ]
+    },
+    "privacy": {
+      "status": "met",
+      "turns": [
+        5,
+        7
+      ]
+    },
+    "closing": {
+      "status": "not_met",
+      "turns": [
+        17
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

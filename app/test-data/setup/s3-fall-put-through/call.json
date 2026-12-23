@@ -1,0 +1,33 @@
+{
+  "slug": "s3-fall-put-through",
+  "title": "Set-up: a fall, put through to the nurse",
+  "about": "Used while building. An urgent call that is handed over.",
+  "checklist": "new-appointment",
+  "voices": {
+    "desk": "Tessa",
+    "caller": "Daniel"
+  },
+  "line": "noisy",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Birch Lane Medical, this is Ruby."
+    },
+    {
+      "who": "caller",
+      "text": "Hi, I'd like to see someone. I fell in the shower an hour ago and hit my head. I keep forgetting what I was doing, and I've been sick twice."
+    },
+    {
+      "who": "desk",
+      "text": "That needs the nurse right now. I'll put you through and stay on until she picks up. What's your name?"
+    },
+    {
+      "who": "caller",
+      "text": "Alan Price. I've never been to your clinic before."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you, Alan. She's picking up now."
+    }
+  ]
+}

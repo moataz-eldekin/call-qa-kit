@@ -1,0 +1,61 @@
+{
+  "slug": "05-privacy-slip",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "which-bill": {
+      "status": "met",
+      "turns": [
+        5
+      ]
+    },
+    "next-step": {
+      "status": "met",
+      "turns": [
+        7,
+        9
+      ]
+    },
+    "card": {
+      "status": "na",
+      "turns": [
+        9
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        10
+      ]
+    },
+    "privacy": {
+      "status": "not_met",
+      "turns": [
+        2,
+        5
+      ],
+      "why": "Her visit, test and treatment are shared with no check."
+    },
+    "closing": {
+      "status": "not_met",
+      "turns": [
+        11
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

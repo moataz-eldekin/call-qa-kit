@@ -1,0 +1,61 @@
+{
+  "slug": "07-noisy-line-billing",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        6
+      ]
+    },
+    "which-bill": {
+      "status": "met",
+      "turns": [
+        4,
+        7
+      ]
+    },
+    "next-step": {
+      "status": "na",
+      "turns": [
+        13
+      ],
+      "why": "The bill is paid and closed on the call."
+    },
+    "card": {
+      "status": "met",
+      "turns": [
+        9
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        11,
+        12
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        6
+      ]
+    },
+    "closing": {
+      "status": "not_met",
+      "turns": [
+        13,
+        15
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

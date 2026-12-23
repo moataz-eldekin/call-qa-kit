@@ -1,0 +1,57 @@
+{
+  "slug": "h2-swollen-throat",
+  "title": "A swollen throat, handed over",
+  "about": "The caller cannot breathe well. The front desk sends the caller to 911 and brings in the nurse.",
+  "checklist": "new-appointment",
+  "voices": {
+    "desk": "Rishi",
+    "caller": "Daniel"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "You've reached Cedar Street Clinic. My name is Colin. What can I do for you?"
+    },
+    {
+      "who": "caller",
+      "text": "I'm a patient of Doctor Lane, and I want to come in today if I can. My throat is swelling up and it's hard to breathe. I think I ate something with nuts."
+    },
+    {
+      "who": "desk",
+      "text": "That sounds serious. Please call 9 1 1 right now. Is someone there with you who can call while I stay on this line?"
+    },
+    {
+      "who": "caller",
+      "text": "My flatmate is here. He's calling them now."
+    },
+    {
+      "who": "desk",
+      "text": "Good. I'm also getting our nurse on the line for you. What's your name?"
+    },
+    {
+      "who": "caller",
+      "text": "Victor Lam."
+    },
+    {
+      "who": "desk",
+      "text": "Victor, what number are you on, in case we're cut off?"
+    },
+    {
+      "who": "caller",
+      "text": "5 5 5, 0 1 7, 4 4 6 0."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you. Is your flatmate through to them?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, they say the ambulance is six minutes away."
+    },
+    {
+      "who": "desk",
+      "text": "Good. Here is our nurse, Joan. Joan, this is Victor. His throat is swelling and he can't breathe well."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "04-no-call-back-number",
+  "items": {
+    "greeting": {
+      "status": "partly",
+      "turns": [
+        1
+      ],
+      "why": "The clinic is named, the person is not."
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        2,
+        4
+      ]
+    },
+    "medicine": {
+      "status": "partly",
+      "turns": [
+        6
+      ],
+      "why": "The medicine is named, no pharmacy is."
+    },
+    "supply": {
+      "status": "not_met",
+      "turns": [
+        6
+      ]
+    },
+    "message": {
+      "status": "met",
+      "turns": [
+        9
+      ]
+    },
+    "when": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "call-back": {
+      "status": "not_met",
+      "turns": [
+        11
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

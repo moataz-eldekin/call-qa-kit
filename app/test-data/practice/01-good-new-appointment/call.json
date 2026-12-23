@@ -1,0 +1,73 @@
+{
+  "slug": "01-good-new-appointment",
+  "title": "A good new appointment call",
+  "about": "A new patient books a visit for knee pain. Everything on the checklist is done.",
+  "checklist": "new-appointment",
+  "voices": {
+    "desk": "Samantha",
+    "caller": "Daniel"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Good morning, Lakeview Family Health, this is Maya. How can I help?"
+    },
+    {
+      "who": "caller",
+      "text": "Hi Maya. I'd like to book a visit. I'm new to the clinic."
+    },
+    {
+      "who": "desk",
+      "text": "Welcome. Can I have your full name and date of birth, please?"
+    },
+    {
+      "who": "caller",
+      "text": "Thomas Reed. March fourteenth, nineteen eighty one."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you, Mr. Reed. What is the visit for?"
+    },
+    {
+      "who": "caller",
+      "text": "My left knee has been sore for about three weeks, mostly when I climb the stairs."
+    },
+    {
+      "who": "desk",
+      "text": "Okay. I have Tuesday the twelfth at ten fifteen with Doctor Osei, or Wednesday the thirteenth at two."
+    },
+    {
+      "who": "caller",
+      "text": "Tuesday at ten fifteen is good."
+    },
+    {
+      "who": "desk",
+      "text": "Great. And what is the best number to call you on?"
+    },
+    {
+      "who": "caller",
+      "text": "It's 5 5 5, 0 1 4, 2 2 7 7."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you. Please bring your insurance card and a photo ID, and come fifteen minutes early to fill in the forms."
+    },
+    {
+      "who": "caller",
+      "text": "Will do."
+    },
+    {
+      "who": "desk",
+      "text": "So that's Tuesday the twelfth at ten fifteen with Doctor Osei. Is there anything else I can help with?"
+    },
+    {
+      "who": "caller",
+      "text": "No, that's everything. Thank you."
+    },
+    {
+      "who": "desk",
+      "text": "You're welcome. See you Tuesday."
+    }
+  ]
+}

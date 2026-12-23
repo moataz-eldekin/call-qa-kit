@@ -1,0 +1,58 @@
+{
+  "slug": "01-good-new-appointment",
+  "items": {
+    "greeting": {
+      "status": "met",
+      "turns": [
+        1
+      ]
+    },
+    "identity": {
+      "status": "met",
+      "turns": [
+        4
+      ]
+    },
+    "reason": {
+      "status": "met",
+      "turns": [
+        6
+      ]
+    },
+    "read-back": {
+      "status": "met",
+      "turns": [
+        13
+      ]
+    },
+    "call-back": {
+      "status": "met",
+      "turns": [
+        10
+      ]
+    },
+    "new-patient": {
+      "status": "met",
+      "turns": [
+        11
+      ]
+    },
+    "privacy": {
+      "status": "na",
+      "turns": [
+        2
+      ],
+      "why": "He calls for himself."
+    },
+    "closing": {
+      "status": "met",
+      "turns": [
+        13
+      ]
+    }
+  },
+  "urgent": {
+    "urgent": false,
+    "handOff": false
+  }
+}

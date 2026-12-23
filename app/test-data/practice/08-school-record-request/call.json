@@ -1,0 +1,73 @@
+{
+  "slug": "08-school-record-request",
+  "title": "A school record, not a medicine",
+  "about": "A mother asks for a copy of her son's vaccine record. The medicine items do not apply.",
+  "checklist": "refill-message",
+  "voices": {
+    "desk": "Tessa",
+    "caller": "Samantha"
+  },
+  "line": "clear",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Hello, Lakeview Family Health, this is Grace."
+    },
+    {
+      "who": "caller",
+      "text": "Hi Grace. I need a copy of my son's vaccine record for his school."
+    },
+    {
+      "who": "desk",
+      "text": "Sure. What is your son's full name and date of birth?"
+    },
+    {
+      "who": "caller",
+      "text": "Noah Bennett, born January nineteenth, twenty seventeen. I'm his mother, Laura."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you, Laura. Does the school need it on their own form?"
+    },
+    {
+      "who": "caller",
+      "text": "No, a normal copy is fine. They need it by Monday."
+    },
+    {
+      "who": "desk",
+      "text": "Okay. So, a copy of Noah's vaccine record for school, before Monday."
+    },
+    {
+      "who": "caller",
+      "text": "Yes, please."
+    },
+    {
+      "who": "desk",
+      "text": "I'll pass it to our records team. It will be ready to pick up on Friday after one o'clock."
+    },
+    {
+      "who": "caller",
+      "text": "Great. Oh, do you also sell parking passes for the building?"
+    },
+    {
+      "who": "desk",
+      "text": "No, sorry, that's the building office on the ground floor."
+    },
+    {
+      "who": "caller",
+      "text": "No problem, I'll ask them."
+    },
+    {
+      "who": "desk",
+      "text": "If there is a problem with the record, which number should we call?"
+    },
+    {
+      "who": "caller",
+      "text": "5 5 5, 0 1 1, 7 3 4 6."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you, Laura. Bye."
+    }
+  ]
+}

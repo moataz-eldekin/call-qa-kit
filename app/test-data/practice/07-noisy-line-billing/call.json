@@ -1,0 +1,73 @@
+{
+  "slug": "07-noisy-line-billing",
+  "title": "A bill paid on a bad phone line",
+  "about": "A noisy 8 kHz call. The caller offers to read out a card number and gets a secure link instead.",
+  "checklist": "billing",
+  "voices": {
+    "desk": "Daniel",
+    "caller": "Samantha"
+  },
+  "line": "noisy",
+  "turns": [
+    {
+      "who": "desk",
+      "text": "Thanks for calling Lakeview Family Health. You're speaking with Owen."
+    },
+    {
+      "who": "caller",
+      "text": "Hello, can you hear me? The line is quite bad."
+    },
+    {
+      "who": "desk",
+      "text": "I can hear you. How can I help?"
+    },
+    {
+      "who": "caller",
+      "text": "I got a bill for eighty five dollars, and I would like to pay it."
+    },
+    {
+      "who": "desk",
+      "text": "Of course. Can I have your full name and date of birth?"
+    },
+    {
+      "who": "caller",
+      "text": "Rachel Stone. February eleventh, nineteen ninety."
+    },
+    {
+      "who": "desk",
+      "text": "Thank you. That is the bill for your visit on September third, for eighty five dollars."
+    },
+    {
+      "who": "caller",
+      "text": "Yes, that one. Shall I read you my card number?"
+    },
+    {
+      "who": "desk",
+      "text": "No, please don't read it out on the phone. I'll text you a secure link, and you can pay there."
+    },
+    {
+      "who": "caller",
+      "text": "Oh, good."
+    },
+    {
+      "who": "desk",
+      "text": "Is 5 5 5, 0 1 3, 5 5 1 2 the right mobile number?"
+    },
+    {
+      "who": "caller",
+      "text": "Yes, it is. Okay, I have the link. I've paid it now. It says thank you."
+    },
+    {
+      "who": "desk",
+      "text": "I can see the payment here. That bill is closed now, and there is nothing else to do."
+    },
+    {
+      "who": "caller",
+      "text": "Great. Thank you so much."
+    },
+    {
+      "who": "desk",
+      "text": "You're welcome. Goodbye."
+    }
+  ]
+}
