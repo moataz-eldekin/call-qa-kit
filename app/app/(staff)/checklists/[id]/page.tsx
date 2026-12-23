@@ -9,5 +9,5 @@ export default async function ChecklistPage(props: PageProps<"/checklists/[id]">
   await requirePageUser("supervisor", "admin");
   const list = await getChecklist((await props.params).id);
   if (!list) notFound();
-  return <ChecklistEditor key={`${list.id}:${list.rev}`} saved={list} />;
+  return <ChecklistEditor key={list.id} saved={list} />;
 }

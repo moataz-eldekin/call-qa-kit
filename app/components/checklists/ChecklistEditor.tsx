@@ -15,8 +15,10 @@ import type { AppError, Checklist } from "@/lib/types";
 type Form = { rev: number; name: string; items: { id: string; question: string; met: string; na: string }[] };
 const toForm = (l: Checklist): Form => ({ rev: l.rev, name: l.name, items: l.items.map((i) => ({ id: i.id, question: i.question, met: i.met.join("\n"), na: i.na })) });
 
-export function ChecklistEditor({ saved }: { saved: Checklist }) {
+export function ChecklistEditor({ saved: loaded }: { saved: Checklist }) {
   const router = useRouter();
+  const [mine, setMine] = useState(loaded); // what this page saved last
+  const saved = mine.rev > loaded.rev ? mine : loaded;
   const savedText = JSON.stringify(toForm(saved));
   const [text, setText, forget] = useDraft(`checklist:${saved.id}`, savedText);
   const [busy, setBusy] = useState(false);
@@ -42,7 +44,8 @@ export function ChecklistEditor({ saved }: { saved: Checklist }) {
     setError(null);
     try {
       const body = { rev: form.rev, name: form.name, items: form.items.map((i) => ({ ...i, met: i.met.split("\n") })) };
-      await sendJson(`/api/checklists/${saved.id}`, "PUT", body);
+      const { checklist } = await sendJson<{ checklist: Checklist }>(`/api/checklists/${saved.id}`, "PUT", body);
+      setMine(checklist);
       forget(sent);
       setDone(true);
       router.refresh();

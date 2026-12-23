@@ -3,7 +3,7 @@
 import { ArrowLeftRight } from "lucide-react";
 import { useState } from "react";
 import type { CardProps } from "@/components/call/ItemCard";
-import { PlayButton, WhoChip, Words } from "@/components/call/Lines";
+import { everyLineUnclear, PlayButton, WhoChip, Words } from "@/components/call/Lines";
 import { Button } from "@/components/ui/Button";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { asAppError, sendJson } from "@/lib/client";
@@ -58,7 +58,7 @@ export function Transcript(p: CardProps & { demo: boolean }) {
         ) : null}
       </div>
       <p className="text-[13px] text-graphite">
-        {call.whoBy ? `Who speaks was set by ${call.whoBy}.` : "Nobody has said who speaks yet."} {call.whoBy && unclear ? `${unclear} line${unclear === 1 ? " has" : "s have"} an unclear speaker.` : ""} Words with dots under them: Sully was not sure.
+        {call.whoBy ? `Who speaks was set by ${call.whoBy}.` : "Nobody has said who speaks yet."} {call.whoBy && everyLineUnclear(call) ? `Every line has an unclear speaker. ${call.lines[0].unclear} Check them, and fix what is wrong.` : call.whoBy && unclear ? `${unclear} line${unclear === 1 ? " has" : "s have"} an unclear speaker.` : ""} Words with dots under them: Sully was not sure.
       </p>
 
       {edit ? (
@@ -140,7 +140,7 @@ export function Transcript(p: CardProps & { demo: boolean }) {
                   </span>
                   <Words e={e} />
                 </p>
-                {e.unclear && call.whoBy ? <p className="text-[12px] text-graphite">Speaker unclear. {e.unclear}</p> : null}
+                {e.unclear && call.whoBy && !everyLineUnclear(call) ? <p className="text-[12px] text-graphite">Speaker unclear. {e.unclear}</p> : null}
               </div>
             </li>
           );

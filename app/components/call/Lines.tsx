@@ -42,6 +42,13 @@ export function PlayButton({ e, play, canPlay, played }: { e: Evidence; play: Pl
   );
 }
 
+export const everyLineUnclear = (call: CallRecord) => call.lines.length > 0 && call.lines.every((l) => l.unclear);
+
+/** Why nobody can be sure who speaks. When it is the same for the whole call, the reason stands once, above the transcript. */
+function Unclear({ call, e }: { call: CallRecord; e: Evidence }) {
+  return e.unclear ? <p className="text-[12px] text-graphite">Speaker unclear{everyLineUnclear(call) ? "" : `. ${e.unclear}`}</p> : null;
+}
+
 /** Lines of the call, read from the transcript by number. */
 export function LineList({ call, lines, play, canPlay, played }: { call: CallRecord; lines: number[]; play: PlayFn; canPlay: boolean; played: Set<number> }) {
   const shown = lines.map((n) => evidence(call, n)).filter((e): e is Evidence => Boolean(e));
@@ -57,7 +64,7 @@ export function LineList({ call, lines, play, canPlay, played }: { call: CallRec
               </span>
               <Words e={e} />
             </p>
-            {e.unclear ? <p className="text-[12px] text-graphite">Speaker unclear. {e.unclear}</p> : null}
+            <Unclear call={call} e={e} />
           </div>
         </li>
       ))}

@@ -127,7 +127,7 @@ export function CallView({ initial, role, userId, demo }: { initial: CallRecord;
             <span>
               <Badge tone={final ? "sky" : "ink"}>{final ? `Reviewed by ${call.finished!.by}` : DRAFT_LABEL}</Badge>
             </span>
-            <p className="text-[16px]">{final ? totalText(call) : working ? (call.state === "transcribing" ? "Sully Transcription is writing down the call." : "M1 is reading the call. You can start with the items that are ready.") : `${left} of ${call.items.length + 1} still to confirm. There is no total until a person confirms every item.`}</p>
+            <p className="text-[16px]">{final ? totalText(call) : working ? (call.state === "transcribing" ? "Sully Transcription is writing down the call." : "M1 is reading the call. You can start with the items that are ready.") : !call.lines.length ? "There are no words yet, so nobody can review this call." : !call.whoBy ? "First, a person says who is who in the call." : `${left} of ${call.items.length + 1} still to confirm. There is no total until a person confirms every item.`}</p>
             {final ? <p className="text-[13px] text-graphite">Met counts 1, partly met counts a half, not met counts 0. Items that do not apply are left out.</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-2 print:hidden">

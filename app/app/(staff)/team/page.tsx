@@ -37,7 +37,7 @@ export default async function TeamPage() {
                     </div>
                     <dl className="grid grid-cols-4 gap-2 text-center">
                       {STATUSES.map((s) => (
-                        <div key={s} className="flex w-full flex-col-reverse rounded-[8px] bg-cream px-2 py-2 md:w-[92px]">
+                        <div key={s} className="flex w-full flex-col-reverse justify-end rounded-[8px] bg-cream px-2 py-2 md:w-[92px]">
                           <dt className="text-[12px] leading-tight text-graphite">{STATUS_LABELS[s]}</dt>
                           <dd className="text-[18px] font-medium tabular-nums">{r.counts[s]}</dd>
                         </div>
