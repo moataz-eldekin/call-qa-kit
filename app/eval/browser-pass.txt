@@ -1,4 +1,4 @@
-Browser pass on the production build, December 23, 2026. Playwright with Chromium.
+Browser pass on the production build, December 23, 2026, after the fixes of the review. Playwright with Chromium.
 == Demo mode (saved replies) ==
 ok   from / to login
 ok   wrong password is refused
@@ -46,15 +46,16 @@ ok   people
 ok   admin reads only
 ok   375 px /
 ok   375 px /calls/new
-ok   375 px /calls/c3827
-ok   375 px /calls/35e12
+ok   375 px /calls/11825
+ok   375 px /calls/f2723
 ok   375 px /team
 ok   375 px /checklists
-ok   375 px /print/c3827
+ok   375 px /print/11825
 ok   375 px editor
 ok   focus is visible
 ok   no page errors
 54 ok, 0 failed
+
 == Failures (a fake Sully server on the same computer) ==
 ok   no consent is refused, title kept
 ok   a file that is not audio is refused
@@ -83,3 +84,79 @@ ok   recording deleted, review stays
 ok   call deleted
 ok   no page errors
 26 ok, 0 failed
+
+== One side only, the urgent check, and a failed delete (a fake Sully server) ==
+ok   nobody answers: the urgent check ran before the sides are known
+ok   Tell someone now is on the page, with the lines
+ok   no side is named yet
+ok   the list: at the top, with the mark
+ok   a person can answer it now
+ok   Save is off until every line has a side
+ok   only the caller speaks: saved
+ok   the answer about urgent words stays
+ok   no unclear mark: the whole call has one side
+ok   a call with one side is finished
+ok   it could not run: the page says so
+ok   the list: Not checked for urgent symptoms, near the top
+ok   a person can ask again before the sides are known
+ok   nothing urgent, but urgent lines: not accepted
+ok   a side set for a whole voice stays marked, a single line does not
+ok   This is right clears one mark
+ok   failed delete: a plain notice, words kept, one request
+ok   it fails again: told, and the button stays
+ok   the notice survives a reload
+ok   then it works: the notice is gone, and it is in the log
+ok   only a supervisor can do it
+ok   375 px: one side and not deleted
+ok   no page errors
+23 ok, 0 failed
+
+== Old copies of a page: Back, Forward, other tabs, a failed check, print, swap, exports, focus ==
+ok   speaker fix, Print, Back: not final
+ok   Change, then Forward to an old print page: draft
+ok   and Back to the call: draft
+ok   Back to the list: draft
+ok   Back to the team page: the review is not counted
+ok   second tab, call: draft
+ok   second tab, print: draft
+ok   second tab, list: draft
+ok   second tab, team: not counted
+ok   staff tab: the review is gone when it is open again
+ok   final again when the server says so /calls
+ok   the check fails /calls: Checking, no final state
+ok   and it comes back by itself /calls
+ok   final again when the server says so /print
+ok   the check fails /print: Checking, no final state
+ok   and it comes back by itself /print
+ok   final again when the server says so /
+ok   the check fails /: Checking, no final state
+ok   and it comes back by itself /
+ok   final again when the server says so /team
+ok   the check fails /team: Checking, no final state
+ok   and it comes back by itself /team
+ok   print page: no dialog before the check
+ok   print page before the check: prints as not confirmed
+ok   and the file name says so
+ok   after the check: one dialog
+ok   a final title
+ok   the print button reads the call again first
+ok   swap keeps the marks (one voice)
+ok   swap keeps the marks (two voices)
+ok   changed Met to Not met: the export does not say that we did not find it
+ok   changed Met to Not met: nor does the print page, and it names both
+ok   focus after Agree stays at the item
+ok   focus after Change stays at the item
+ok   focus after Tell someone now
+ok   focus after a failed save
+ok   focus after Finish
+ok   focus after Fix who speaks
+ok   focus after the speakers are saved
+ok   no page errors
+40 ok, 0 failed
+
+== An old answer that arrives late ==
+ok   a poll is on its way
+ok   somewhere else the review becomes a draft
+ok   the late old answer does not make the page final
+ok   then the draft
+4 ok, 0 failed

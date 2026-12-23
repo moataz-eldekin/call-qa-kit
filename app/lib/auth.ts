@@ -39,7 +39,7 @@ export async function requireApiUser(...roles: Role[]): Promise<User> {
 /** The call as this user may see it. Staff do not get the API calls or the change log. */
 export function viewFor(user: User, call: CallRecord): CallRecord {
   const c = withoutStoppedRun(call);
-  return user.role === "staff" ? { ...c, calls: [], log: [] } : c;
+  return user.role === "staff" ? { ...c, calls: [], log: [], jobsAtSully: undefined } : c;
 }
 
 export async function requireCall(id: string): Promise<{ user: User; call: CallRecord }> {

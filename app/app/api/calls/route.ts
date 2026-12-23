@@ -6,11 +6,17 @@ import { answer, Refusal, textField } from "@/lib/http";
 import { beginRun, runCall } from "@/lib/pipeline";
 import { newReview } from "@/lib/review";
 import { getSample } from "@/lib/samples";
-import { addCall, getChecklist, getUser } from "@/lib/store";
+import { addCall, getChecklist, getUser, listCalls } from "@/lib/store";
 import type { CallRecord } from "@/lib/types";
 import { sniffAudio } from "@/lib/upload";
+import { callRows } from "@/lib/worklist";
 
 export const maxDuration = 300;
+
+/** GET /api/calls: the list as this user may see it, in the order of the page. */
+export async function GET() {
+  return answer(async () => ({ calls: callRows(await requireApiUser(), await listCalls()) }));
+}
 
 /**
  * POST /api/calls (form data): adds a call and starts the run. Answers at once; the page then reads the call until it is done.

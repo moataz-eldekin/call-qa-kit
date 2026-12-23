@@ -1,0 +1,62 @@
+The new checks on the code before the fixes (commit 076317c), December 23, 2026.
+
+== tests/evidence.ts at 076317c
+  FAIL urgent, not accepted: nothing urgent, but with urgent lines
+evidence: 261 passed, 1 failed
+== tests/status.ts at 076317c
+Refusal [Error]: At least one line must be the front desk, and at least one the caller.
+== tests/sully.ts at 076317c
+  FAIL one side only: the urgent check is sent before the sides are known
+  FAIL sides not known: M1 is not told a side
+  FAIL a person can answer Tell someone now before the sides are known
+  FAIL a person can say that only the caller speaks
+  FAIL then every item is read, and the answer about urgent words stays
+  FAIL a call with one side can be finished
+  FAIL who speaks failed: the urgent check still ran
+  FAIL both failed: not checked, and near the top
+  FAIL a person can ask again before the sides are known
+  FAIL sides not known: a hand-off does not count yet
+  FAIL it counts when a person says that the front desk speaks there
+  FAIL delete at Sully, 500: the words are kept, and the job is remembered
+  FAIL trying again, 500: the person is told
+  FAIL and it is still remembered
+  FAIL trying again, now it works (204): nothing is left
+  FAIL delete at Sully, no answer: the words are kept, and the job is remembered
+  FAIL trying again, no answer: the person is told
+  FAIL and it is still remembered
+  FAIL trying again, now it works (404): nothing is left
+  FAIL a failed transcription that was not deleted is remembered too
+sully: 8 passed, 20 failed
+FAIL speaker fix, Print, Back: not final  All calls
+FAIL Change, then Forward to an old print page: draft  ('Review: Chest pain, and an appointment on Thursday', 'Back to the call\nCopy text\nPrint or save as PDF\n\nLakevi
+FAIL and Back to the call: draft  All calls
+FAIL Back to the list: draft  A good new appointment call
+FAIL Back to the team page: the review is not counted  What the team can work on
+FAIL second tab, call: draft  
+FAIL second tab, print: draft  
+FAIL second tab, list: draft  
+FAIL second tab, team: not counted  What the team can work on
+FAIL staff tab: the review is gone when it is open again  All calls
+FAIL the check fails /calls: Checking, no final state  All calls
+FAIL the check fails /print: Checking, no final state  Back to the call
+FAIL the check fails /: Checking, no final state  The wrong day read back
+FAIL the check fails /team: Checking, no final state  What the team can work on
+FAIL print page: no dialog before the check  
+FAIL print page before the check: prints as not confirmed  Lakeview Family Health
+FAIL and the file name says so  Review: The wrong day read back
+FAIL after the check: one dialog  2
+FAIL the print button reads the call again first  Back to the call
+FAIL swap keeps the marks (two voices)  (9, 0, 9, 0)
+FAIL changed Met to Not met: the export does not say that we did not find it  "Draft, not reviewed","A good new appointment call","New appointment","Did the front desk sa
+FAIL changed Met to Not met: nor does the print page, and it names both  Did the front desk say the name of the clinic and their own name?
+FAIL focus after Agree stays at the item  ['BODY', '']
+FAIL focus after Change stays at the item  ['BODY', '']
+FAIL focus after Tell someone now  ['BODY', '']
+FAIL focus after a failed save  ['BODY', '']
+FAIL focus after Finish  ['BODY', '']
+FAIL focus after Fix who speaks  ['BODY', '']
+FAIL focus after the speakers are saved  ['BODY', '']
+11 ok, 29 failed
+
+Later, with the first version of the fix for old copies:
+FAIL the late old answer does not make the page final (then fixed, see browser-pass.txt)

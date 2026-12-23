@@ -9,6 +9,7 @@ import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { Field, Input, Textarea } from "@/components/ui/Field";
 import { api, asAppError, sendJson } from "@/lib/client";
 import { useDraft } from "@/lib/drafts";
+import { useFocusAfter } from "@/lib/live";
 import type { AppError, Checklist } from "@/lib/types";
 
 /** The form as text. `met` is one thing on each line. `rev` is the version that this text was started from. */
@@ -24,6 +25,7 @@ export function ChecklistEditor({ saved: loaded }: { saved: Checklist }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AppError | null>(null);
   const [done, setDone] = useState(false);
+  const status = useFocusAfter<HTMLSpanElement>(busy);
   const form = JSON.parse(text) as Form;
   const changed = text !== savedText;
 
@@ -124,7 +126,7 @@ export function ChecklistEditor({ saved: loaded }: { saved: Checklist }) {
           <Button variant="secondary" disabled={busy || !changed} onClick={() => window.confirm("Throw away your changes and load the saved version?") && (forget(), setError(null), router.refresh())}>
             Load the saved version
           </Button>
-          <span role="status" className="text-[14px] text-graphite">
+          <span ref={status} tabIndex={-1} role="status" className="text-[14px] text-graphite">
             {changed ? "You have changes that are not saved." : done ? "Saved." : ""}
           </span>
           <span className="flex-1" />

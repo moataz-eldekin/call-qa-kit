@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { Field, Input, Select } from "@/components/ui/Field";
 import { api, asAppError, postJson, sendJson } from "@/lib/client";
+import { useFocusAfter } from "@/lib/live";
 import type { AppError, User } from "@/lib/types";
 
 const ROLE = { admin: "Admin", supervisor: "Supervisor", staff: "Front-desk staff" };
@@ -18,6 +19,8 @@ export function PeopleManager({ people }: { people: User[] }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AppError | null>(null);
   const [done, setDone] = useState("");
+
+  const status = useFocusAfter<HTMLParagraphElement>(busy);
 
   async function act(fn: () => Promise<unknown>, after: () => void, said: string) {
     setBusy(true);
@@ -99,7 +102,7 @@ export function PeopleManager({ people }: { people: User[] }) {
         <Button type="submit" disabled={busy}>
           {busy ? "Saving" : "Add"}
         </Button>
-        <p role="status" className="text-[14px] text-graphite">
+        <p ref={status} tabIndex={-1} role="status" className="text-[14px] text-graphite">
           {done}
         </p>
         {error ? <ErrorNotice error={error} /> : null}

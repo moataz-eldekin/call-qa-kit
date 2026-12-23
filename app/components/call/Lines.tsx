@@ -1,15 +1,15 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { clock, evidence, WHO_LABELS, type Evidence } from "@/lib/lines";
+import { clock, evidence, speaker, type Evidence } from "@/lib/lines";
 import type { CallRecord } from "@/lib/types";
 
 export type PlayFn = (start: number, end: number, n: number) => void;
 
 const TONE = { desk: "bg-sage", caller: "bg-sky", other: "bg-fog" };
 
-export function WhoChip({ e }: { e: Pick<Evidence, "who"> }) {
-  return <span className={`shrink-0 rounded-[30px] px-2.5 py-0.5 text-[12px] font-medium ${TONE[e.who]}`}>{WHO_LABELS[e.who]}</span>;
+export function WhoChip({ call, e }: { call: CallRecord; e: Evidence }) {
+  return <span className={`shrink-0 rounded-[30px] px-2.5 py-0.5 text-[12px] font-medium ${call.whoBy ? TONE[e.who] : "bg-fog"}`}>{speaker(call, e)}</span>;
 }
 
 /** The exact words of a line. Words that Sully was not sure of have a dotted line under them. */
@@ -42,7 +42,7 @@ export function PlayButton({ e, play, canPlay, played }: { e: Evidence; play: Pl
   );
 }
 
-export const everyLineUnclear = (call: CallRecord) => Boolean(call.lines[0]?.unclear) && call.lines.every((l) => l.unclear === call.lines[0].unclear);
+export const everyLineUnclear = (call: CallRecord) => Boolean(call.lines[0]?.unclear) && call.lines.every((l) => !l.fixedBy && l.unclear === call.lines[0].unclear);
 
 /** Why nobody can be sure who speaks. When it is the same for the whole call, the reason stands once, above the transcript. */
 function Unclear({ call, e }: { call: CallRecord; e: Evidence }) {
@@ -60,7 +60,7 @@ export function LineList({ call, lines, play, canPlay, played }: { call: CallRec
           <div className="flex min-w-0 flex-col gap-1 pt-1">
             <p className="text-[15px] leading-snug">
               <span className="mr-2 inline-block align-middle">
-                <WhoChip e={e} />
+                <WhoChip call={call} e={e} />
               </span>
               <Words e={e} />
             </p>

@@ -6,6 +6,9 @@
 import type { CallRecord, ChecklistItem, Decision, ItemReview, Status, UrgentReview, User } from "./types";
 
 export const DRAFT_LABEL = "Draft, not reviewed";
+/** Shown in place of a final state until the server has confirmed it. See lib/live.ts. */
+export const CHECKING = "Checking...";
+export const NOT_CONFIRMED_LABEL = "Not confirmed";
 export const NOT_FOUND_TEXT = "We did not find this in the call";
 export const STATUS_LABELS: Record<Status, string> = { met: "Met", partly: "Partly met", not_met: "Not met", na: "Does not apply" };
 export const STATUSES: Status[] = ["met", "partly", "not_met", "na"];

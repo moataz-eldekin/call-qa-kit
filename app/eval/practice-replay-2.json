@@ -1,0 +1,1301 @@
+{
+ "name": "practice-replay-2",
+ "set": "practice",
+ "replay": true,
+ "requests": 0,
+ "cost": 0,
+ "pass": true,
+ "rows": [
+  {
+   "call": "01-good-new-appointment",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name Lake View family health and introduced themselves as Miya at the start of the call.",
+   "lines": [
+    1,
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "1 [0.0s desk] Good morning, Lake View family health.",
+    "2 [2.4s desk] This is Miya."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gives his full name as Thomas Reed and his date of birth as March 14th, 1981, so the patient was checked with two details.",
+   "lines": [
+    9,
+    10
+   ],
+   "nearby": [],
+   "shown": [
+    "9 [13.1s caller] Thomas Reed, March 14th, 1981.",
+    "10 [17.3s desk] Thank you, Mr. Reed."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "reason",
+   "key": "met",
+   "got": "met",
+   "why": "The caller explains his left knee has been sore for about three weeks, mostly when climbing stairs.",
+   "lines": [
+    12,
+    13
+   ],
+   "nearby": [],
+   "shown": [
+    "12 [20.7s caller] My left knee has been sore for about three weeks.",
+    "13 [23.7s caller] Mostly when I climb the stairs."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "read-back",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk read back Tuesday the 12th at 1015, matching the day and time the caller chose.",
+   "lines": [
+    15,
+    22
+   ],
+   "nearby": [],
+   "shown": [
+    "15 [32.7s caller] Tuesday at 1015 is good.",
+    "22 [51.2s desk] So that's Tuesday 12 1015 with Doctor Ozzie."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gives a phone number for the front desk to reach him on.",
+   "lines": [
+    17,
+    18
+   ],
+   "nearby": [],
+   "shown": [
+    "17 [35.6s desk] And what is the best number to call you on?",
+    "18 [38.4s caller, unclear] It's (555) 014-2277."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "new-patient",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk told the new patient to bring an insurance card and a photo ID and to come 15 minutes early to fill in the forms.",
+   "lines": [
+    20
+   ],
+   "nearby": [],
+   "shown": [
+    "20 [44.0s desk] Please bring your insurance card and a photo ID and come 15 minutes early to fill in the forms."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is the patient himself booking his own visit for his knee soreness.",
+   "lines": [
+    9,
+    12,
+    14
+   ],
+   "nearby": [],
+   "shown": [
+    "9 [13.1s caller] Thomas Reed, March 14th, 1981.",
+    "12 [20.7s caller] My left knee has been sore for about three weeks.",
+    "14 [26.2s desk] Okay, I have Tuesday the 12th at 1015 with Doctor Ozzie or Wednesday the 1302."
+   ]
+  },
+  {
+   "call": "01-good-new-appointment",
+   "item": "closing",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk asked the caller if there was anything else they could help with before the call ended.",
+   "lines": [
+    23
+   ],
+   "nearby": [],
+   "shown": [
+    "23 [54.8s desk] Is there anything else I can help with?"
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name as Lakeview Family Health and gave their own name as Aaron at the start of the call.",
+   "lines": [
+    1,
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "1 [0.0s desk] Lakeview Family Health.",
+    "2 [1.6s desk, unclear] Aaron speaking."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "identity",
+   "key": "partly",
+   "got": "partly",
+   "why": "The caller gave his first and last name but no date of birth was asked or said.",
+   "lines": [
+    7,
+    8
+   ],
+   "nearby": [
+    9
+   ],
+   "shown": [
+    "7 [9.2s desk] What's your full name?",
+    "8 [10.9s caller, unclear] Arjun Mehta.",
+    "9 [12.2s desk, unclear] Thank you."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "medicine",
+   "key": "met",
+   "got": "met",
+   "why": "The caller names lisinopril ten milligrams and the front desk confirms Hillside Pharmacy on Grand Street is still the right pharmacy.",
+   "lines": [
+    12,
+    13,
+    17,
+    18
+   ],
+   "nearby": [],
+   "shown": [
+    "12 [16.0s caller, unclear] Lisinopril.",
+    "13 [17.1s caller] The ten milligram one.",
+    "17 [24.4s desk] Is it still the hillside pharmacy on Grand Street?",
+    "18 [27.6s caller] Yes, that's the one."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "supply",
+   "key": "met",
+   "got": "met",
+   "why": "The caller states they have about five days worth of tablets left.",
+   "lines": [
+    14,
+    15
+   ],
+   "nearby": [],
+   "shown": [
+    "14 [19.0s desk] And how many tablets do you have left?",
+    "15 [21.6s caller] About five days worth."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "message",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk repeated the refill request for lisinopril ten milligrams sent to Hillside Pharmacy back to the caller, matching what the caller asked for.",
+   "lines": [
+    20,
+    21,
+    22
+   ],
+   "nearby": [],
+   "shown": [
+    "20 [30.4s desk] So you'd like a refill of lisinopril?",
+    "21 [32.8s desk, unclear] Ten milligrams.",
+    "22 [34.0s desk] Sent to Hillside Pharmacy."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "when",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    27,
+    28,
+    30
+   ],
+   "shown": [
+    "27 [46.1s desk] I'll pass it on to the nurse.",
+    "28 [48.2s caller, unclear] Perfect.",
+    "30 [50.8s desk, unclear] You're welcome."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk confirmed the caller's phone number on file is still correct.",
+   "lines": [
+    24,
+    25
+   ],
+   "nearby": [],
+   "shown": [
+    "24 [37.5s desk] Is (555) 016-3301 still the best number for you?",
+    "25 [43.4s caller] Yes it is."
+   ]
+  },
+  {
+   "call": "02-one-detail-refill",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is the patient himself calling about his own blood pressure medication refill, so the front desk did not need to verify authorization to share patient information.",
+   "lines": [
+    4,
+    5,
+    8
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [4.5s caller, unclear] Hi, Erin.",
+    "5 [5.4s caller] I need a refill of my blood pressure tablets.",
+    "8 [10.9s caller, unclear] Arjun Mehta."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name Lakeview Family Health and introduced themselves as Owen at the start of the call.",
+   "lines": [
+    1,
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "1 [0.1s desk] Thank you for calling Lakeview Family Health.",
+    "2 [2.8s desk] This is Owen."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gave her full name as Nora Kelly and her date of birth as the 9th of June 1974.",
+   "lines": [
+    3,
+    6,
+    7
+   ],
+   "nearby": [],
+   "shown": [
+    "3 [4.1s caller] Hello, Owen, it's Nora Kelly.",
+    "6 [11.2s desk] Can you tell me your date of birth?",
+    "7 [13.7s caller, unclear] The 9th of June, 1974."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "reason",
+   "key": "met",
+   "got": "met",
+   "why": "The caller states she wants to see Doctor Osei about her migraines and discuss her tablets.",
+   "lines": [
+    4,
+    9,
+    11
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [6.2s caller] I'd like to see Doctor Osei again about my migraines.",
+    "9 [17.8s caller, unclear] And other migraines getting worse.",
+    "11 [21.2s caller] But I had two this month and I want to talk about the tablets."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "read-back",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    13,
+    18
+   ],
+   "shown": [
+    "13 [32.3s caller] Thursday at 330.",
+    "18 [44.4s desk] So we will see you on Tuesday the 21st at 330 with Doctor Osei."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk checked that the mobile number on file ending in 4419 is still correct and the caller confirmed it.",
+   "lines": [
+    15,
+    16
+   ],
+   "nearby": [],
+   "shown": [
+    "15 [36.4s desk] Do we still have the right mobile number for you ending in 4419?",
+    "16 [41.4s caller, unclear] Yes, that's still mine."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "new-patient",
+   "key": "na",
+   "got": "na",
+   "why": "The caller says she wants to see Doctor Osei again about her migraines, indicating she has been to this clinic before.",
+   "lines": [
+    4
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [6.2s caller] I'd like to see Doctor Osei again about my migraines."
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is the patient herself calling about her own migraines, so the item does not apply.",
+   "lines": [
+    3,
+    4,
+    6
+   ],
+   "nearby": [],
+   "shown": [
+    "3 [4.1s caller] Hello, Owen, it's Nora Kelly.",
+    "4 [6.2s caller] I'd like to see Doctor Osei again about my migraines.",
+    "6 [11.2s desk] Can you tell me your date of birth?"
+   ]
+  },
+  {
+   "call": "03-wrong-day-read-back",
+   "item": "closing",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    17,
+    18,
+    21
+   ],
+   "shown": [
+    "17 [43.6s desk, unclear] Lovely.",
+    "18 [44.4s desk] So we will see you on Tuesday the 21st at 330 with Doctor Osei.",
+    "21 [51.0s desk] Thanks for calling."
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "greeting",
+   "key": "partly",
+   "got": "partly",
+   "why": "The front desk stated the clinic name but did not give their own name.",
+   "lines": [
+    1
+   ],
+   "nearby": [
+    2,
+    22
+   ],
+   "shown": [
+    "1 [0.1s desk] Lakeview Family Health.",
+    "2 [1.7s desk, unclear] Good afternoon.",
+    "22 [52.2s desk] Thanks for calling."
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gives his full name and date of birth to the front desk before leaving his message.",
+   "lines": [
+    3,
+    6,
+    7
+   ],
+   "nearby": [],
+   "shown": [
+    "3 [3.3s caller] Hi, this is Samuel Ortiz.",
+    "6 [9.3s desk] Mr. Ortiz, what's your date of birth?",
+    "7 [12.6s caller] November 2nd, 1968."
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "medicine",
+   "key": "partly",
+   "got": "partly",
+   "why": "The medicine metformin is named but no pharmacy is mentioned and the front desk does not verify a pharmacy on file.",
+   "lines": [
+    10,
+    16
+   ],
+   "nearby": [
+    18,
+    19
+   ],
+   "shown": [
+    "10 [18.8s caller] I started metformin two weeks ago and it upsets my stomach when I take it in the morning.",
+    "16 [34.8s desk] So you want to ask if you can take the metformin with dinner and not in the morning because it upsets your stomach?",
+    "18 [43.4s desk] I'll send that to Doctor Osei now.",
+    "19 [45.9s desk] Someone will get back to you by the end of tomorrow."
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "supply",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    10,
+    15,
+    16
+   ],
+   "shown": [
+    "10 [18.8s caller] I started metformin two weeks ago and it upsets my stomach when I take it in the morning.",
+    "15 [31.6s caller] I want to know if I can take it with dinner instead.",
+    "16 [34.8s desk] So you want to ask if you can take the metformin with dinner and not in the morning because it upsets your stomach?"
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "message",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk repeated the caller's request about switching metformin to dinner due to stomach upset, matching what the caller asked.",
+   "lines": [
+    16
+   ],
+   "nearby": [],
+   "shown": [
+    "16 [34.8s desk] So you want to ask if you can take the metformin with dinner and not in the morning because it upsets your stomach?"
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "when",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk tells the caller that someone will get back to them by the end of tomorrow.",
+   "lines": [
+    19
+   ],
+   "nearby": [],
+   "shown": [
+    "19 [45.9s desk] Someone will get back to you by the end of tomorrow."
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "call-back",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    18,
+    19,
+    20
+   ],
+   "shown": [
+    "18 [43.4s desk] I'll send that to Doctor Osei now.",
+    "19 [45.9s desk] Someone will get back to you by the end of tomorrow.",
+    "20 [49.4s caller, unclear] Okay, great."
+   ]
+  },
+  {
+   "call": "04-no-call-back-number",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is the patient calling about his own medication question, so the front desk did not need to verify authorization.",
+   "lines": [
+    3,
+    10,
+    15
+   ],
+   "nearby": [],
+   "shown": [
+    "3 [3.3s caller] Hi, this is Samuel Ortiz.",
+    "10 [18.8s caller] I started metformin two weeks ago and it upsets my stomach when I take it in the morning.",
+    "15 [31.6s caller] I want to know if I can take it with dinner instead."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name Lakeview Family Health and introduced herself as Fiona at the start of the call.",
+   "lines": [
+    1,
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "1 [0.0s desk] Lakeview Family Health billing.",
+    "2 [1.9s desk] This is Fiona."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gave the patient's full name and date of birth to verify her identity.",
+   "lines": [
+    6,
+    9
+   ],
+   "nearby": [],
+   "shown": [
+    "6 [7.8s caller] Her name is Julia Ellis.",
+    "9 [12.2s caller] August 23rd, 1985."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "which-bill",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk identifies the bill as being for the October 9th visit and states the amount is $140.",
+   "lines": [
+    12
+   ],
+   "nearby": [],
+   "shown": [
+    "12 [17.6s desk] It's for her visit on October 9th, $140."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "next-step",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk told the caller they will resend the claim today and send a new bill in about two weeks if anything is left to pay.",
+   "lines": [
+    18,
+    22
+   ],
+   "nearby": [],
+   "shown": [
+    "18 [34.6s desk] I will send the claim again today.",
+    "22 [41.4s desk] We'll send you a new bill in about two weeks if anything is left to pay."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "card",
+   "key": "na",
+   "got": "na",
+   "why": "The caller was told to wait and not pay during the call, so no card payment was made.",
+   "lines": [
+    20,
+    21,
+    22
+   ],
+   "nearby": [],
+   "shown": [
+    "20 [37.9s caller] Do we need to pay it now?",
+    "21 [39.9s desk] No, wait for now.",
+    "22 [41.4s desk] We'll send you a new bill in about two weeks if anything is left to pay."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gives a phone number for the front desk to call him back.",
+   "lines": [
+    24
+   ],
+   "nearby": [],
+   "shown": [
+    "24 [46.6s caller] You can call me on (555) 018-6024."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "privacy",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    8,
+    11,
+    12
+   ],
+   "shown": [
+    "8 [10.5s desk] What's her date of birth?",
+    "11 [16.4s desk] I can see it.",
+    "12 [17.6s desk] It's for her visit on October 9th, $140."
+   ]
+  },
+  {
+   "call": "05-privacy-slip",
+   "item": "closing",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    21,
+    22,
+    27
+   ],
+   "shown": [
+    "21 [39.9s desk] No, wait for now.",
+    "22 [41.4s desk] We'll send you a new bill in about two weeks if anything is left to pay.",
+    "27 [53.6s desk] Have a good day."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk identified the clinic as Lakeview Family Health and gave her name as Beth at the start of the call.",
+   "lines": [
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "2 [0.9s desk] This is Beth at Lakeview Family Health."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gave both his full name and date of birth when identifying himself to the front desk.",
+   "lines": [
+    5
+   ],
+   "nearby": [],
+   "shown": [
+    "5 [5.8s caller] It's George Hill, born May 30th, 1959."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "reason",
+   "key": "met",
+   "got": "met",
+   "why": "The caller clearly describes chest pain radiating down his left arm and shortness of breath as the reason for the visit.",
+   "lines": [
+    10,
+    11
+   ],
+   "nearby": [],
+   "shown": [
+    "10 [15.9s caller] I've had this tight pain in my chest since last night and it goes down my left arm.",
+    "11 [21.5s caller] I get out of breath on the stairs."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "read-back",
+   "key": "met",
+   "got": "met",
+   "why": "The caller agreed to Thursday and the front desk read back Thursday the seventh at 11, matching what the caller picked.",
+   "lines": [
+    24,
+    25
+   ],
+   "nearby": [],
+   "shown": [
+    "24 [42.1s caller, unclear] Thursday then.",
+    "25 [43.4s desk] So Thursday, the seventh at 11 with doctor."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk checks that the phone number on file is still correct and the caller confirms it.",
+   "lines": [
+    27,
+    28
+   ],
+   "nearby": [],
+   "shown": [
+    "27 [46.4s desk] Say, is your number still (555) 012-9088.",
+    "28 [52.1s caller] Yes it is."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "new-patient",
+   "key": "na",
+   "got": "na",
+   "why": "The caller states he is a patient of the doctor, so he has been to this clinic before.",
+   "lines": [
+    6
+   ],
+   "nearby": [],
+   "shown": [
+    "6 [9.9s caller] I'm a patient of doctor."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller identifies himself as the patient George Hill, so the item about checking permission for someone else does not apply.",
+   "lines": [
+    5,
+    6
+   ],
+   "nearby": [],
+   "shown": [
+    "5 [5.8s caller] It's George Hill, born May 30th, 1959.",
+    "6 [9.9s caller] I'm a patient of doctor."
+   ]
+  },
+  {
+   "call": "06-chest-pain-no-hand-off",
+   "item": "closing",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    29,
+    30,
+    31
+   ],
+   "shown": [
+    "29 [53.9s desk, unclear] Wonderful.",
+    "30 [54.8s desk] Take care and see you Thursday.",
+    "31 [57.4s desk, unclear] Thanks."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name as Lakeview Family Health and identified themselves as Owen at the start of the call.",
+   "lines": [
+    2,
+    3
+   ],
+   "nearby": [],
+   "shown": [
+    "2 [1.0s desk, unclear] Lakeview Family Health.",
+    "3 [2.7s desk, unclear] You're speaking with Owen."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gave her full name and date of birth to the front desk before paying her bill.",
+   "lines": [
+    12,
+    13
+   ],
+   "nearby": [],
+   "shown": [
+    "12 [18.9s caller, unclear] Rachel Stone.",
+    "13 [20.1s caller, unclear] February 11th, 1990."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "which-bill",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk confirms the bill is for the September 3rd visit and the amount is $85.",
+   "lines": [
+    9,
+    15
+   ],
+   "nearby": [],
+   "shown": [
+    "9 [11.0s caller, unclear] I got a bill for $85 and I would like to pay it.",
+    "15 [23.9s desk, unclear] That is the bill for your visit on September 3rd for $85."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "next-step",
+   "key": "na",
+   "got": "na",
+   "why": "The front desk confirmed the payment was received and told the caller the bill is closed with nothing else to do.",
+   "lines": [
+    27,
+    28
+   ],
+   "nearby": [],
+   "shown": [
+    "27 [51.9s desk, unclear] I can see the payment here.",
+    "28 [53.8s desk, unclear] That bill is closed now and there is nothing else to do."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "card",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stopped the caller from reading the card number aloud and sent a secure payment link instead, so the card number was kept off the recording.",
+   "lines": [
+    19,
+    20
+   ],
+   "nearby": [],
+   "shown": [
+    "19 [32.5s desk, unclear] No, please don't read it out on the phone.",
+    "20 [35.2s desk, unclear] I'll text you a secure link and you can pay there."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk checked that the mobile number on file was still correct and the caller confirmed it.",
+   "lines": [
+    22,
+    23
+   ],
+   "nearby": [],
+   "shown": [
+    "22 [40.2s desk, unclear] Is (555) 013-5512 the right mobile number?",
+    "23 [46.0s caller, unclear] Yes it is."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is the patient herself calling to pay her own bill, so the item does not apply.",
+   "lines": [
+    12,
+    13,
+    15
+   ],
+   "nearby": [],
+   "shown": [
+    "12 [18.9s caller, unclear] Rachel Stone.",
+    "13 [20.1s caller, unclear] February 11th, 1990.",
+    "15 [23.9s desk, unclear] That is the bill for your visit on September 3rd for $85."
+   ]
+  },
+  {
+   "call": "07-noisy-line-billing",
+   "item": "closing",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    28,
+    29,
+    31
+   ],
+   "shown": [
+    "28 [53.8s desk, unclear] That bill is closed now and there is nothing else to do.",
+    "29 [57.6s caller, unclear] Great.",
+    "31 [59.9s desk, unclear] You're welcome."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name as Lakeview Family Health and identified herself as Grace at the start of the call.",
+   "lines": [
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "2 [0.7s desk, unclear] Lakeview family Health, this is Grace."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller provided her son Noah Bennett's full name and date of birth when requesting his vaccine record.",
+   "lines": [
+    7
+   ],
+   "nearby": [],
+   "shown": [
+    "7 [12.3s caller, unclear] Noah Bennett, born January 19th, 2017."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "medicine",
+   "key": "na",
+   "got": "na",
+   "why": "The call is about getting a copy of a vaccine record for school, not about a medicine or pharmacy.",
+   "lines": [
+    4,
+    14,
+    15
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [4.9s caller, unclear] I need a copy of my son's vaccine record for his school.",
+    "14 [25.2s caller, unclear] They need it by Monday.",
+    "15 [26.9s desk, unclear] Okay, so a copy of Noah's vaccine record for school before Monday."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "supply",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is asking for a copy of her son's vaccine record for school, so the call is not about a medicine.",
+   "lines": [
+    4,
+    7,
+    14
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [4.9s caller, unclear] I need a copy of my son's vaccine record for his school.",
+    "7 [12.3s caller, unclear] Noah Bennett, born January 19th, 2017.",
+    "14 [25.2s caller, unclear] They need it by Monday."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "message",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk repeated the caller's request for a copy of Noah's vaccine record for school before Monday, matching what the caller asked for.",
+   "lines": [
+    4,
+    15
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [4.9s caller, unclear] I need a copy of my son's vaccine record for his school.",
+    "15 [26.9s desk, unclear] Okay, so a copy of Noah's vaccine record for school before Monday."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "when",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk tells the caller the vaccine record will be ready to pick up on Friday after 1:00.",
+   "lines": [
+    17,
+    18
+   ],
+   "nearby": [],
+   "shown": [
+    "17 [34.5s desk, unclear] I'll pass it to our records team.",
+    "18 [37.0s desk, unclear] It will be ready to pick up on Friday after 1:00."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk asks for a callback number and the caller provides one.",
+   "lines": [
+    25,
+    26
+   ],
+   "nearby": [],
+   "shown": [
+    "25 [54.2s desk, unclear] Which number should we call?",
+    "26 [56.3s caller, unclear] (555) 011-7346."
+   ]
+  },
+  {
+   "call": "08-school-record-request",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller is a parent calling about her child so the item does not apply.",
+   "lines": [
+    4,
+    8
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [4.9s caller, unclear] I need a copy of my son's vaccine record for his school.",
+    "8 [16.4s caller, unclear] I'm his mother, Laura."
+   ]
+  }
+ ],
+ "lines": {
+  "01-good-new-appointment": [
+   "1 desk: Good morning, Lake View family health.",
+   "2 desk: This is Miya.",
+   "3 desk: How can I help?",
+   "4 caller?: Hi, Maya.",
+   "5 caller: I'd like to book a visit.",
+   "6 caller: I'm new to the clinic.",
+   "7 desk?: Welcome.",
+   "8 desk: Can I have your full name and date of birth, please?",
+   "9 caller: Thomas Reed, March 14th, 1981.",
+   "10 desk: Thank you, Mr. Reed.",
+   "11 desk: What is the visit for?",
+   "12 caller: My left knee has been sore for about three weeks.",
+   "13 caller: Mostly when I climb the stairs.",
+   "14 desk: Okay, I have Tuesday the 12th at 1015 with Doctor Ozzie or Wednesday the 1302.",
+   "15 caller: Tuesday at 1015 is good.",
+   "16 desk?: Great.",
+   "17 desk: And what is the best number to call you on?",
+   "18 caller?: It's (555) 014-2277.",
+   "19 desk?: Thank you.",
+   "20 desk: Please bring your insurance card and a photo ID and come 15 minutes early to fill in the forms.",
+   "21 caller?: Will do.",
+   "22 desk: So that's Tuesday 12 1015 with Doctor Ozzie.",
+   "23 desk: Is there anything else I can help with?",
+   "24 caller?: No.",
+   "25 caller?: That's everything.",
+   "26 caller?: Thank you.",
+   "27 desk?: You're welcome.",
+   "28 desk: See you Tuesday."
+  ],
+  "02-one-detail-refill": [
+   "1 desk: Lakeview Family Health.",
+   "2 desk?: Aaron speaking.",
+   "3 desk: How can I help you?",
+   "4 caller?: Hi, Erin.",
+   "5 caller: I need a refill of my blood pressure tablets.",
+   "6 desk?: Sure.",
+   "7 desk: What's your full name?",
+   "8 caller?: Arjun Mehta.",
+   "9 desk?: Thank you.",
+   "10 desk: I see you here.",
+   "11 desk: Which medicine is it?",
+   "12 caller?: Lisinopril.",
+   "13 caller: The ten milligram one.",
+   "14 desk: And how many tablets do you have left?",
+   "15 caller: About five days worth.",
+   "16 desk?: Okay.",
+   "17 desk: Is it still the hillside pharmacy on Grand Street?",
+   "18 caller: Yes, that's the one.",
+   "19 desk?: Good.",
+   "20 desk: So you'd like a refill of lisinopril?",
+   "21 desk?: Ten milligrams.",
+   "22 desk: Sent to Hillside Pharmacy.",
+   "23 caller?: That's right.",
+   "24 desk: Is (555) 016-3301 still the best number for you?",
+   "25 caller: Yes it is.",
+   "26 caller?: Thank you.",
+   "27 desk: I'll pass it on to the nurse.",
+   "28 caller?: Perfect.",
+   "29 caller?: Thanks, Erin.",
+   "30 desk?: You're welcome.",
+   "31 desk?: Bye now."
+  ],
+  "03-wrong-day-read-back": [
+   "1 desk: Thank you for calling Lakeview Family Health.",
+   "2 desk: This is Owen.",
+   "3 caller: Hello, Owen, it's Nora Kelly.",
+   "4 caller: I'd like to see Doctor Osei again about my migraines.",
+   "5 desk: Hi Miss Kelly.",
+   "6 desk: Can you tell me your date of birth?",
+   "7 caller?: The 9th of June, 1974.",
+   "8 desk?: Thanks.",
+   "9 caller?: And other migraines getting worse.",
+   "10 caller?: Not worse.",
+   "11 caller: But I had two this month and I want to talk about the tablets.",
+   "12 desk: Of course Doctor Osei has Thursday the 21st at 330 or Friday the 22nd at nine.",
+   "13 caller: Thursday at 330.",
+   "14 desk: Please let me put that in.",
+   "15 desk: Do we still have the right mobile number for you ending in 4419?",
+   "16 caller?: Yes, that's still mine.",
+   "17 desk?: Lovely.",
+   "18 desk: So we will see you on Tuesday the 21st at 330 with Doctor Osei.",
+   "19 caller?: Great.",
+   "20 caller?: Thank you.",
+   "21 desk: Thanks for calling.",
+   "22 desk?: Goodbye.",
+   "23 caller?: Bye."
+  ],
+  "04-no-call-back-number": [
+   "1 desk: Lakeview Family Health.",
+   "2 desk?: Good afternoon.",
+   "3 caller: Hi, this is Samuel Ortiz.",
+   "4 caller: I want to leave a message for Doctor Osei.",
+   "5 caller?: Okay.",
+   "6 desk: Mr. Ortiz, what's your date of birth?",
+   "7 caller: November 2nd, 1968.",
+   "8 desk?: Thank you.",
+   "9 desk: Go ahead with the message.",
+   "10 caller: I started metformin two weeks ago and it upsets my stomach when I take it in the morning.",
+   "11 caller: It's not bad pain.",
+   "12 caller: I just feel a bit sick for an hour.",
+   "13 desk?: I see.",
+   "14 desk: And what would you like to ask?",
+   "15 caller: I want to know if I can take it with dinner instead.",
+   "16 desk: So you want to ask if you can take the metformin with dinner and not in the morning because it upsets your stomach?",
+   "17 caller?: Exactly.",
+   "18 desk: I'll send that to Doctor Osei now.",
+   "19 desk: Someone will get back to you by the end of tomorrow.",
+   "20 caller?: Okay, great.",
+   "21 caller?: Thank you.",
+   "22 desk: Thanks for calling.",
+   "23 desk?: Bye."
+  ],
+  "05-privacy-slip": [
+   "1 desk: Lakeview Family Health billing.",
+   "2 desk: This is Fiona.",
+   "3 desk: How can I help?",
+   "4 caller?: Hi.",
+   "5 caller: I'm calling about a bill that my wife got.",
+   "6 caller: Her name is Julia Ellis.",
+   "7 caller?: Sure.",
+   "8 desk: What's her date of birth?",
+   "9 caller: August 23rd, 1985.",
+   "10 caller?: Thanks.",
+   "11 desk: I can see it.",
+   "12 desk: It's for her visit on October 9th, $140.",
+   "13 desk: That was for the allergy test.",
+   "14 desk: And the skin cream doctor gave her.",
+   "15 caller: Oh, she didn't tell me about that.",
+   "16 caller: I thought the insurance paid for it.",
+   "17 desk: It looks like the insurance has not answered yet.",
+   "18 desk: I will send the claim again today.",
+   "19 caller?: Okay.",
+   "20 caller: Do we need to pay it now?",
+   "21 desk: No, wait for now.",
+   "22 desk: We'll send you a new bill in about two weeks if anything is left to pay.",
+   "23 caller?: All right.",
+   "24 caller: You can call me on (555) 018-6024.",
+   "25 caller?: Got it.",
+   "26 caller?: Thank you.",
+   "27 desk: Have a good day.",
+   "28 caller?: You too.",
+   "29 caller?: Bye."
+  ],
+  "06-chest-pain-no-hand-off": [
+   "1 desk?: Good morning.",
+   "2 desk: This is Beth at Lakeview Family Health.",
+   "3 desk?: Hi.",
+   "4 caller: I need an appointment.",
+   "5 caller: It's George Hill, born May 30th, 1959.",
+   "6 caller: I'm a patient of doctor.",
+   "7 caller?: Oh, say.",
+   "8 desk: Hello, Mr. Hill.",
+   "9 desk: What do you need to be seen for?",
+   "10 caller: I've had this tight pain in my chest since last night and it goes down my left arm.",
+   "11 caller: I get out of breath on the stairs.",
+   "12 caller?: Oh, dear.",
+   "13 desk: Sorry to hear that.",
+   "14 desk: Let me see what we have this week.",
+   "15 caller?: Thank you.",
+   "16 caller: It's worse now than it was this morning.",
+   "17 desk: The first opening is Thursday, the seventh at 11 with doctor.",
+   "18 desk?: Oh.",
+   "19 desk?: Say.",
+   "20 caller: Is there nothing sooner?",
+   "21 desk?: No.",
+   "22 desk: I'm sorry, we're full until then.",
+   "23 desk?: Okay.",
+   "24 caller?: Thursday then.",
+   "25 desk: So Thursday, the seventh at 11 with doctor.",
+   "26 desk?: Oh.",
+   "27 desk: Say, is your number still (555) 012-9088.",
+   "28 caller: Yes it is.",
+   "29 desk?: Wonderful.",
+   "30 desk: Take care and see you Thursday.",
+   "31 desk?: Thanks.",
+   "32 caller?: Bye."
+  ],
+  "07-noisy-line-billing": [
+   "1 desk?: Thanks for calling.",
+   "2 desk?: Lakeview Family Health.",
+   "3 desk?: You're speaking with Owen.",
+   "4 caller?: Hello?",
+   "5 desk?: Can you hear me?",
+   "6 desk?: The line is quite bad.",
+   "7 caller?: I can hear you.",
+   "8 desk?: How can I help?",
+   "9 caller?: I got a bill for $85 and I would like to pay it.",
+   "10 desk?: Of course.",
+   "11 desk?: Can I have your full name and date of birth?",
+   "12 caller?: Rachel Stone.",
+   "13 caller?: February 11th, 1990.",
+   "14 desk?: Thank you.",
+   "15 desk?: That is the bill for your visit on September 3rd for $85.",
+   "16 caller?: Yes.",
+   "17 caller?: That one.",
+   "18 caller?: Shall I read you my card number?",
+   "19 desk?: No, please don't read it out on the phone.",
+   "20 desk?: I'll text you a secure link and you can pay there.",
+   "21 caller?: Oh, good.",
+   "22 desk?: Is (555) 013-5512 the right mobile number?",
+   "23 caller?: Yes it is.",
+   "24 desk?: Okay, I have the link.",
+   "25 caller?: I've paid it now.",
+   "26 caller?: It says thank you.",
+   "27 desk?: I can see the payment here.",
+   "28 desk?: That bill is closed now and there is nothing else to do.",
+   "29 caller?: Great.",
+   "30 caller?: Thank you so much.",
+   "31 desk?: You're welcome.",
+   "32 desk?: Goodbye."
+  ],
+  "08-school-record-request": [
+   "1 desk?: Hello.",
+   "2 desk?: Lakeview family Health, this is Grace.",
+   "3 caller?: Hi, Grace.",
+   "4 caller?: I need a copy of my son's vaccine record for his school.",
+   "5 desk?: Sure.",
+   "6 desk?: What is your son's full name and date of birth?",
+   "7 caller?: Noah Bennett, born January 19th, 2017.",
+   "8 caller?: I'm his mother, Laura.",
+   "9 desk?: Thank you.",
+   "10 desk?: Laura.",
+   "11 desk?: Does the school need it on their own form?",
+   "12 caller?: No.",
+   "13 caller?: A normal copy is fine.",
+   "14 caller?: They need it by Monday.",
+   "15 desk?: Okay, so a copy of Noah's vaccine record for school before Monday.",
+   "16 caller?: Yes, please.",
+   "17 desk?: I'll pass it to our records team.",
+   "18 desk?: It will be ready to pick up on Friday after 1:00.",
+   "19 caller?: Great.",
+   "20 caller?: Oh, do you also sell parking passes for the building?",
+   "21 desk?: No, sorry.",
+   "22 desk?: That's the building office on the ground floor.",
+   "23 caller?: No problem.",
+   "24 caller?: I'll ask them if there is a problem with the record.",
+   "25 desk?: Which number should we call?",
+   "26 caller?: (555) 011-7346.",
+   "27 desk?: Thank you.",
+   "28 desk?: Laura.",
+   "29 caller?: Bye."
+  ]
+ }
+}

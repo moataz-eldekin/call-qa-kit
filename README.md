@@ -15,10 +15,10 @@ An open-source app that helps a supervisor review recorded front-desk calls agai
 ## What it does
 
 1. **Add a call.** A supervisor uploads a recording, or picks a made-up sample, and chooses a checklist. The consent and recording notice is on this page, and an upload needs the consent box.
-2. **Who speaks.** Sully Transcription returns words with time, voice and confidence. M1 reads the words and says who speaks in each line, and code compares that with the voices. Where they differ, the line is marked "Speaker unclear". A person can swap the two sides or fix single lines. If the app cannot tell the sides apart, it asks a person and does not guess.
+2. **Who speaks.** Sully Transcription returns words with time, voice and confidence. M1 reads the words and says who speaks in each line, and code compares that with the voices. Where they differ, the line is marked "Speaker unclear". A person can swap the two sides or fix single lines. A swap keeps the marks until a person checks the line. When nobody answered the call, every voice can be the caller. If the app cannot tell the sides apart, it asks a person and does not guess.
 3. **Suggestions with proof.** For each item M1 returns met, partly met, not met or does not apply, the line numbers, and one short reason. Code checks the numbers and shows the words from the transcript, never from M1. "Not met" has no quote, so the app says "We did not find this in the call" and lists nearby lines to check.
 4. **A person confirms.** Listen, then press Agree or choose another answer, with a note if you like. There is no "agree to all" button. When every item is confirmed and you press Finish, the total appears. It is plain arithmetic: met counts 1, partly met counts a half, not met counts 0, and items that do not apply are left out.
-5. **Tell someone now.** When the caller seems to describe something urgent and the call shows no hand-off, the call goes to the top of the list. A person must answer it. It reads recordings after the call has ended, and it can miss things.
+5. **Tell someone now.** When the caller seems to describe something urgent and the call shows no hand-off, the call goes to the top of the list. M1 reads every call for this, also before anyone has said who is who. If that cannot run, the call says "Not checked for urgent symptoms" and is near the top. A person must answer it. It reads recordings after the call has ended, and it can miss things.
 6. **Team page.** Confirmed reviews only, counted for each checklist item, with how often a person changed the suggestion.
 7. **Your checklists.** Edit them in the app. Each item has a question, what counts as met, and when it does not apply. Three are included: new appointment, refill or message, and billing question.
 
@@ -53,6 +53,9 @@ If M1's reply cannot be read, names a line that does not exist, or contradicts i
 - **Speaker unclear**: the voice and the words point to different people, Sully heard only one voice, or the line has only one or two words.
 - **You have not played any of these lines yet**: a reminder, not a lock.
 
+- **Checking...**: the page has just opened or come back, and asks the server for the newest answers. An old copy of a page never shows a result.
+- **Sully may still have this recording**: the delete at Sully did not work. Press the button to try again.
+
 The words on the page are the words in the transcript. If Sully heard a word wrong, the page shows the wrong word. That is why each line has a play button.
 
 ## Why there is no ranking of people
@@ -80,10 +83,10 @@ Open http://localhost:3000 and log in as `supervisor@example.com` with password 
 ## How one call runs
 
 1. The file is checked by its first bytes, not by its name.
-2. Sully Transcription: create the job, read the result, delete the job at Sully. The app keeps the words and the recording until you delete them.
+2. Sully Transcription: create the job, read the result, delete the job at Sully. If the delete fails, the call page says so. The app keeps the words and the recording until you delete them.
 3. Code cuts the words into numbered lines, one sentence each.
 4. M1 says who speaks in each line (1 request).
-5. M1 reads the call for urgent words (1 request) and for each checklist item (1 request each), at the same time.
+5. M1 reads the call for urgent words (1 request, always) and for each checklist item (1 request each, when the sides are known).
 6. Code checks each reply. What passes is a suggestion. What does not is "Needs a person".
 
 A one-minute call with 8 items takes 10 M1 requests and costs about 2 cents.
@@ -94,13 +97,15 @@ The pass mark was written and committed before any app code. 8 calls were for pr
 
 | | Mark | Practice (64 items) | Held back (48 items) |
 |---|---|---|---|
-| Shown lines that are not word for word in the transcript at that time | 0 | 0 of 143 | 0 of 121 |
+| Shown lines that are not word for word in the transcript at that time | 0 | 0 of 142 | 0 of 121 |
 | Suggestions that agree with the key | at least 90 percent | 64 (100 percent) | 45 (93.8 percent) |
 | Keyed "not met", suggested "met" | at most 5 percent | 0 of 9 | 0 of 9 |
 | Urgent calls with no hand-off, not at the top | 0 | 0 of 1 | 0 of 2 |
-| Anything that looks final before a person confirmed all items | 0 | 0 (offline tests and a browser pass) | |
+| Anything that looks final before a person confirmed all items | 0 | 0 after a fix, see below | |
 
 The three held-back misses were all stricter than the key: "not met" where the key says met, partly met or does not apply. In one of them the transcript had the clinic's name wrong. Every run, with its cost, is in [docs/TESTING.md](docs/TESTING.md).
+
+A separate AI session then reviewed the kit with 7 new calls and an extra checklist: 68 of 72 suggestions agreed with its key (94.4 percent), 1 of 18 "not met" was suggested as "met", and 0 of 173 lines were wrong. It also found that an old copy of a page (the browser's Back button) could show a draft as a finished review, and that a call nobody answered could not be reviewed. Both are fixed and tested. The practice numbers above are from the run after those fixes. The held-back calls were not run again.
 
 **This is a smoke test, not validation.** 14 made-up calls, written by the same kind of AI session that wrote the keys, with computer voices. It says nothing about your calls. Compare 30 to 50 of your own calls with a person's review before you trust a suggestion.
 
@@ -108,9 +113,10 @@ The three held-back misses were all stricter than the key: "not met" where the k
 
 - **The speakers are the weakest part.** With these computer voices, Sully heard only one voice on 7 of the 14 calls. On those calls every line is marked, and the speaker comes from M1's reading of the words. The label was wrong on 23 of 388 lines, all of them marked. Real voices may do better or worse.
 - **Many marks.** Lines of one or two words are always marked, so 122 of 222 lines in the practice calls have a mark (62 of 162 in the six calls where Sully heard two voices). We chose too many marks over a wrong label with no mark.
+- **Repeat runs were not compared.** M1 may answer the same call differently the next time. We did not measure how often.
 - **The words cannot be edited.** If the transcript is wrong, listen, decide, and write a note.
 - **Changed speakers mean new suggestions.** M1 read the old lines, so confirmed items go back to "to confirm". Your notes stay.
-- **"Tell someone now" was tested on 3 urgent calls with no hand-off and 1 with a hand-off.** That is far too few to rely on. Never use it in place of your phone triage rules.
+- **"Tell someone now" was tested on 5 urgent calls with no hand-off and 1 with a hand-off.** Its prompt changed after the review, and only 2 of the 6 have a saved run with the new one. That is far too few to rely on. Never use it in place of your phone triage rules.
 - English only. One file for each call. iPhone `.m4a` files must be saved as MP3 first.
 - The store is files on one server. It is made for a trial, not for a large team.
 

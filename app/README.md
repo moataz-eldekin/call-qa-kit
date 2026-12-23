@@ -35,12 +35,14 @@ Change these passwords before anyone else can reach the app.
 npm test
 ```
 
-Offline, with no keys and no cost: lines and evidence, what the code accepts from M1 (`tests/evidence.ts`), drafts, totals, exports, order and roles (`tests/status.ts`), the store with many saves at the same time and all 8 samples from start to finish (`tests/store.ts`), and the sample files and the wording (`tests/samples.ts`).
+Offline, with no keys and no cost: lines and evidence, what the code accepts from M1 (`tests/evidence.ts`), drafts, totals, exports, order and roles (`tests/status.ts`), the store with many saves at the same time and all 8 samples from start to finish (`tests/store.ts`), one-sided calls and failed deletes with a fake Sully (`tests/sully.ts`), and the sample files and the wording (`tests/samples.ts`).
 
 ```bash
 npx tsx scripts/eval.ts practice --name my-replay --replay    # saved replies, $0
 npx tsx scripts/eval.ts practice --name my-run                # live M1, about 10 cents
 ```
+
+`npx tsx scripts/urgent.ts` asks only the urgent question for the practice calls, with and without the sides (live, about 2 cents).
 
 The live eval reads the keys from the environment. It exits with code 1 when the pass mark is missed.
 
@@ -60,6 +62,7 @@ The three requests are in `lib/assess.ts`. The saved replies for demo mode are f
 | `lib/output.ts` | Text, CSV and JSON. Drafts say so in every row and in the file name |
 | `lib/team.ts` | The counts on the team page |
 | `lib/store.ts` | JSON files in `data/`, with a lock and safe writes. The only file to change for a real database |
+| `lib/live.ts` | Reads a page's data again when it opens, comes back or gets the focus. No result is shown before that |
 | `lib/drafts.ts` | Typed text that is not saved yet, kept in the browser tab |
 | `components/call/` | The review page |
 | `config/` | The three checklists the app starts with, and the clinic name on the print |

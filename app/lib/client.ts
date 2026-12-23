@@ -2,7 +2,11 @@
 import type { AppError } from "./types";
 
 export class ClientError extends Error {
-  constructor(public appError: AppError) {
+  constructor(
+    public appError: AppError,
+    /** The HTTP status, when the server answered. */
+    public status?: number,
+  ) {
     super(appError.message);
   }
 }
@@ -20,7 +24,7 @@ export async function api<T>(url: string, init: RequestInit = {}, timeout = SAVE
     const slow = err instanceof DOMException && err.name === "TimeoutError";
     throw new ClientError({ title: slow ? "This takes too long" : "No connection", message: slow ? "The server did not answer in time. Your text is still here. Try again." : "The app server did not answer. Your text is still here. Check the connection and try again." });
   }
-  if (!res.ok || body.error) throw new ClientError((body.error as AppError) ?? { title: `Request failed (${res.status})`, message: "The server gave an unexpected answer. Your text is still here. Try again." });
+  if (!res.ok || body.error) throw new ClientError((body.error as AppError) ?? { title: `Request failed (${res.status})`, message: "The server gave an unexpected answer. Your text is still here. Try again." }, res.status);
   return body as T;
 }
 

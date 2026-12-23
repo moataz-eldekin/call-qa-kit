@@ -1,7 +1,8 @@
 /** Drafts, totals, order, exports, the team page and who may see what. Run: npx tsx tests/status.ts */
 import { addReply, answerUrgent, changeSpeakers, confirmItem, finishReview, withoutStoppedRun } from "../lib/pipeline";
-import { asCsv, asJson, asText, fileName, totalText } from "../lib/output";
-import { byUrgency, canView, DRAFT_LABEL, isFinal, leftToConfirm, STATUSES, total } from "../lib/review";
+import { evidence } from "../lib/lines";
+import { asCsv, asJson, asText, fileName, rows, totalText } from "../lib/output";
+import { byUrgency, canView, DRAFT_LABEL, isFinal, leftToConfirm, NOT_FOUND_TEXT, STATUSES, total } from "../lib/review";
 import { teamView } from "../lib/team";
 import type { CallRecord, Status, UrgentFinding } from "../lib/types";
 import { check, done, refused, same } from "./harness";
@@ -19,7 +20,7 @@ function draftIsDraft(name: string, c: CallRecord) {
   check(`${name}: every CSV row says draft`, csv.split("\r\n").slice(1).every((l) => l.startsWith(`"${DRAFT_LABEL}"`)));
   check(`${name}: no points and no percent`, ![text, csv, JSON.stringify(json)].some((t) => /\d+ percent|\d+ points/.test(t)));
   check(`${name}: the file name says draft`, fileName(c, "csv").startsWith("DRAFT-not-reviewed-"));
-  check(`${name}: an item that is not confirmed never looks confirmed`, json.rows.every((r) => r.confirmed || /^(Not confirmed|Needs a person)/.test(r.result)));
+  check(`${name}: an item that is not confirmed never looks confirmed`, json.rows.every((r) => r.confirmed || /^(Not confirmed|Needs a person)/.test(r.answer)));
   check(`${name}: not on the team page`, teamView([c], []).length === 0);
   check(`${name}: staff cannot see it`, !canView(maya, c));
 }
@@ -98,7 +99,40 @@ const c4 = makeCall();
 c4.urgent.finding = finding(false);
 changeSpeakers(c4, [{ n: 1, who: "caller" }], dana);
 check("new speakers: nothing urgent has to be read again", !c4.urgent.finding);
-void refused("a call needs both sides", 400, () => changeSpeakers(makeCall(), makeCall().lines.map((l) => ({ n: l.n, who: "desk" as const })), dana));
+const oneSide = makeCall();
+changeSpeakers(oneSide, oneSide.lines.map((l) => ({ n: l.n, who: "caller" as const })), dana);
+check("a call can have one side only", oneSide.lines.every((l) => l.who === "caller"));
+void refused("nothing to save", 400, () => changeSpeakers(makeCall(), [], dana));
+
+// A swap changes the sides, not how sure anybody is.
+const marked = finalWith(["met", "met", "met"]);
+marked.lines = marked.lines.map((l) => ({ ...l, unclear: "Sully heard only one voice on this call." }));
+marked.lines[1] = { ...marked.lines[1], fixedBy: "Dana" };
+const sides = marked.lines.map((l) => l.who);
+changeSpeakers(marked, [], dana, { swap: true });
+check("a swap changes every side", marked.lines.every((l, i) => l.who === (sides[i] === "desk" ? "caller" : "desk")));
+same("a swap keeps every unclear mark", marked.lines.map((l) => Boolean(evidence(marked, l.n)!.unclear)), marked.lines.map((_, i) => i !== 1));
+check("a swap sends the confirmed items back", !isFinal(marked) && marked.items.every((i) => !i.decision && !i.suggestion));
+changeSpeakers(marked, [{ n: 3, who: marked.lines[2].who }], dana);
+check("a line that a person sets by hand loses its mark, and only that line", !evidence(marked, 3)!.unclear && Boolean(evidence(marked, 1)!.unclear));
+marked.items[0].suggestion = suggestion("met");
+check("the marks are in every export after a swap", [asText(marked), asCsv(marked), JSON.stringify(asJson(marked))].every((t) => t.includes("speaker unclear")));
+const byVoice = makeCall({ whoBy: undefined });
+changeSpeakers(byVoice, [{ n: 1, who: "desk" }], dana, { voices: [{ voice: 0, who: "desk" }, { voice: 1, who: "caller" }] });
+check("a side set for a whole voice stays marked, a line set by hand does not", !evidence(byVoice, 1)!.unclear && Boolean(evidence(byVoice, 2)!.unclear) && byVoice.lines.every((l) => l.who === (l.voice === 0 ? "desk" : "caller")));
+
+// What M1 suggested and what the person answered are two different things.
+const apart = finalWith(["met", "not_met", "met"]);
+apart.items[0].decision = { ...decision("not_met", false), suggested: "met", note: "She never says the name." };
+apart.items[1].decision = { ...decision("met", false), suggested: "not_met" };
+const [, r0, r1] = rows(apart);
+check("changed to not met: the answer is the person's", r0.answer === "Not met" && r0.suggested === "Met" && r0.by === dana.name);
+check("changed to not met: M1's lines are M1's, and nothing says that we did not find them", r0.found.length === 1 && !r0.missing && !JSON.stringify(r0).includes(NOT_FOUND_TEXT));
+check("changed to met: what the app did not find belongs to M1's suggestion", r1.answer === "Met" && r1.suggested === "Not met" && r1.missing === NOT_FOUND_TEXT && r1.found.length === 0 && r1.nearby.length === 1);
+for (const t of [asText(apart), asCsv(apart)]) check("text and CSV name both", t.includes("M1 suggested") && /person's answer/i.test(t));
+const onlyChanged = finalWith(["met", "met", "met"]);
+onlyChanged.items[0].decision = { ...decision("not_met", false), suggested: "met" };
+check("no export says that we did not find lines that it lists", [asText(onlyChanged), asCsv(onlyChanged), JSON.stringify(asJson(onlyChanged))].every((t) => !t.includes(NOT_FOUND_TEXT)));
 void refused("a line that is not there", 400, () => changeSpeakers(makeCall(), [{ n: 99, who: "desk" }], dana));
 void refused("not while M1 reads", 409, () => changeSpeakers(makeCall({ run: { id: "r", startedAt: new Date().toISOString() } }), [{ n: 1, who: "caller" }], dana));
 check("a run that stopped is shown as stopped", !withoutStoppedRun(makeCall({ run: { id: "r", startedAt: "2020-01-01T00:00:00Z" } })).run);

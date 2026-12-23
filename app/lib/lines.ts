@@ -30,6 +30,7 @@ export function linesFromWords(words: Word[]): Line[] {
 export type Evidence = {
   n: number;
   who: Who;
+  voice: number;
   /** The exact words of the transcript. `unsure` marks the words Sully was not sure of. */
   words: { w: string; unsure: boolean }[];
   text: string;
@@ -47,6 +48,7 @@ export function evidence(call: { words: Word[]; lines: Line[] }, n: number): Evi
   return {
     n,
     who: line.who,
+    voice: line.voice,
     words: ws.map((w) => ({ w: w.w, unsure: w.c !== undefined && w.c < UNSURE_BELOW })),
     text: ws.map((w) => w.w).join(" "),
     start: ws[0].start,
@@ -56,6 +58,9 @@ export function evidence(call: { words: Word[]; lines: Line[] }, n: number): Evi
 }
 
 export const WHO_LABELS: Record<Who, string> = { desk: "Front desk", caller: "Caller", other: "Someone else" };
+
+/** Who speaks, or only the number of the voice while nobody has said who is who. */
+export const speaker = (call: { whoBy?: string }, e: Pick<Evidence, "who" | "voice">): string => (call.whoBy ? WHO_LABELS[e.who] : `Voice ${e.voice + 1}`);
 
 export function clock(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;

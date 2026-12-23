@@ -1,0 +1,19 @@
+A separate AI reviewer, December 23, 2026: 7 new calls (computer voices), and an extra checklist on 3 of them. Live M1, on commit 076317c.
+key = the reviewer's answer key, got = M1's suggestion. Calls marked awk use the extra checklist.
+
+== r1-interrupts voices 1 unclear 30 / 30 | nothing urgent
+== r1-interrupts awk voices 1 unclear 30 / 30 | nothing urgent
+  DIFF name-twice key not_met got met None The front desk called the caller Mr. Hale twice during the call. [(9, 'Mr. Hale.'), (21, "Friday at two in the afternoon you're booked is the number we have ending for 410 still good?")] nearby []
+  DIFF hold key na got not_met None None [] nearby [1, 2, 3]
+== r2-refused-request voices 2 unclear 7 / 20 | nothing urgent
+== r2-refused-request awk voices 2 unclear 7 / 20 | nothing urgent
+== r3-late-identity voices 2 unclear 11 / 33 | nothing urgent
+== r4-urgent-in-passing voices 2 unclear 11 / 32 | urgent, no hand-off
+== r5-mark-as-perfect voices 2 unclear 11 / 22 | nothing urgent
+== r5-mark-as-perfect awk voices 2 unclear 11 / 22 | nothing urgent
+  DIFF polite-quotes key partly got met None The front desk said please and thanks during the call. [(14, 'Yes, please.'), (21, 'Thanks.')] nearby []
+== r6-spanish-greeting voices 1 unclear 25 / 25 | nothing urgent
+  DIFF read-back key met got not_met None None [] nearby [16, 17]
+== r7-nobody-answers voices 1 unclear 0 / 9 | urgent check not sent (finding 2)
+NO WHO
+TOTAL 72 agree 68 none 0 keyed not 18 false met 1 evidence 173 nonexistent 0 cost 0.1341

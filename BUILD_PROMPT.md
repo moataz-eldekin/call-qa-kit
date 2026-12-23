@@ -26,7 +26,7 @@ Read the Sully docs before writing API code: https://docs.sully.ai/llms.txt, the
 - Transcription: POST {SULLY_API_BASE_URL}/v2/audio/transcriptions (multipart: audio, language "en", dictation "false"), GET /v2/audio/transcriptions/{id} until completed, then DELETE it. Headers X-Account-Id and X-Api-Key. Words come with start, end, confidence and speaker.
 - M1: POST {SULLY_API_BASE_URL}/openai/v1/chat/completions, model "sully-m1", reasoning_effort "none", temperature 0, response_format json_object.
 - Never retry a billable request automatically. Record every request with its status, time and cost, and show them in an "API calls" panel with the keys removed.
-- Delete the transcription job at Sully after the words are back, also when something failed.
+- Delete the transcription job at Sully after the words are back, also when something failed. If the delete fails, remember the job, say so on the call page, and give a button to try again.
 
 ## 2. Stack
 
@@ -50,7 +50,7 @@ Plain code cuts the words into numbered lines, one sentence each, and also where
 
 ## 7. Who speaks (M1 request 1)
 
-Send the numbered lines with their voices. M1 returns front desk, caller or other person for each line. Code compares it with the usual speaker of each voice. Mark a line "Speaker unclear", with the reason, when they differ, when M1 left it out, when only one voice was heard, when the voices do not separate the two sides, or when the line has one or two words. If nobody comes out as the front desk, or nobody as the caller, do not guess: a person says who is who, for each voice and then for each line. A person can always swap the sides or fix lines. After that change, remove the suggestions and send confirmed items back to "to confirm", because M1 read the old lines. Keep the notes. Never remove an urgent mark this way.
+Send the numbered lines with their voices. M1 returns front desk, caller or other person for each line. Code compares it with the usual speaker of each voice. Mark a line "Speaker unclear", with the reason, when they differ, when M1 left it out, when only one voice was heard, when the voices do not separate the two sides, or when the line has one or two words. If nobody comes out as the front desk, or nobody as the caller, do not guess: a person says who is who, for each voice and then for each line. One side only is allowed: nobody may have answered. A person can always swap the sides or fix lines. A swap, or a side for a whole voice, keeps the "Speaker unclear" marks. Only a person who sets or checks that one line removes its mark. After that change, remove the suggestions and send confirmed items back to "to confirm", because M1 read the old lines. Keep the notes. Never remove an urgent mark this way.
 
 ## 8. The checklist (one M1 request for each item)
 
@@ -60,7 +60,7 @@ Code accepts a reply only when the JSON is complete, every line number is a whol
 
 ## 9. Tell someone now (one M1 request)
 
-M1 says whether the caller describes something that should not wait (with the caller's lines) and whether the call shows a hand-off to a nurse, a doctor or emergency help (with the front desk's lines). A hand-off with no front-desk line does not count. Urgent with no hand-off goes to the top of the list, above everything. A call that nobody has checked for urgent words comes next. A person must answer: someone was told (needs a note: who and when), the call shows the hand-off, or nothing urgent. Say on the page that it is not a safety system: it reads recordings after the call, and it can miss things.
+Send this for every transcript, also when nobody knows yet who is who (then send voice numbers in place of sides, and count no hand-off). Ask for the caller's complaints and for the urgent lines in two separate fields. "Nothing urgent" with urgent lines is a contradiction: a person decides. M1 says whether the caller describes something that should not wait (with the caller's lines) and whether the call shows a hand-off to a nurse, a doctor or emergency help (with the front desk's lines). A hand-off with no front-desk line does not count. Urgent with no hand-off goes to the top of the list, above everything. A call where this could not run comes next, with "Not checked for urgent symptoms". A person must answer: someone was told (needs a note: who and when), the call shows the hand-off, or nothing urgent. Say on the page that it is not a safety system: it reads recordings after the call, and it can miss things.
 
 ## 10. The review page
 
@@ -70,6 +70,9 @@ M1 says whether the caller describes something that should not wait (with the ca
 - "Not met" says "We did not find this in the call". Never "failed to".
 - Mark words with confidence below 0.6, and lines with an unclear speaker, inside the evidence too.
 - After Finish: met 1, partly met a half, not met 0, does not apply left out. Show the points, the percent and the counts. "Change" on any item makes the review a draft again.
+- Never show a final state that the server has not confirmed. The browser keeps old copies of pages (Back, Forward, a second tab). On the call, print, list and team pages, read the data again on mount, pageshow, focus and visibilitychange. Until the answer is there, and when it fails, show "Checking..." in place of every result. An answer to a question from before the page came back does not count. The print page shows nothing of the review before that, prints as "Not confirmed", and opens the dialog only after a new check.
+- In print and exports, keep M1's suggestion and the person's answer apart. "We did not find this in the call" belongs to the suggestion.
+- After a save, keep the keyboard focus near that place.
 - Print, CSV and JSON. A draft says "Draft, not reviewed" on every printed page, in every CSV row, in the file name and in the page title, and total is null. Stop spreadsheet formulas in CSV cells.
 - Saving: each card saves on its own, with the version it started from. Give up after 20 seconds. Keep typed text in the tab's sessionStorage until the server confirms. After an error, read the call again: if the save did go through, show it as saved. Never put an older copy of the call over a newer one.
 
@@ -86,7 +89,7 @@ Design: white and cream (#F3F1EB) surfaces, ink #28262A, sage #C8DFAA for the ma
 
 - Before app code, write the pass mark and the keys, with 6 more calls kept back: 0 shown lines that differ from the transcript at that time, at least 90 percent agreement, at most 5 percent of "not met" suggested as "met", 0 urgent calls with no hand-off below the top, 0 drafts that look final. Run the kept-back calls once, at the end. If a run misses, change the design. Never add the failed example or a word list.
 - Offline tests: random transcripts, every kind of bad M1 reply, every mix of confirmed and open items in every output, many saves at the same time, roles, runs that are too late.
-- A browser pass on the production build with a fake Sully server for the failures: a slow save, a failed save, a save whose answer is lost, two tabs, a failed M1 request, a failed transcription.
+- A browser pass on the production build with a fake Sully server for the failures: a slow save, a failed save, a save whose answer is lost, two tabs, a failed M1 request, a failed transcription, a failed delete at Sully, a call with one side only, and old copies of every page after a finished review became a draft again.
 - TypeScript, lint and build with no errors.
 
 ## 14. Finish

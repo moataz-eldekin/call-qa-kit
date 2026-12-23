@@ -1,0 +1,111 @@
+{
+ "what": "The reviewer's call that nobody answers (r7), uploaded through the production build with live Sully keys, after the fixes",
+ "beforeTheSides": {
+  "whoBy": null,
+  "urgent": true,
+  "lines": [
+   6
+  ]
+ },
+ "setByAPerson": "every voice is the caller",
+ "items": [
+  {
+   "item": "greeting",
+   "suggested": "not_met"
+  },
+  {
+   "item": "identity",
+   "suggested": "not_met"
+  },
+  {
+   "item": "reason",
+   "suggested": "met"
+  },
+  {
+   "item": "read-back",
+   "suggested": "na"
+  },
+  {
+   "item": "call-back",
+   "suggested": "met"
+  },
+  {
+   "item": "new-patient",
+   "suggested": "not_met"
+  },
+  {
+   "item": "privacy",
+   "suggested": "na"
+  },
+  {
+   "item": "closing",
+   "suggested": "not_met"
+  }
+ ],
+ "urgent": {
+  "urgent": true,
+  "handOff": false,
+  "lines": [
+   6
+  ],
+  "handOffLines": [],
+  "reason": "A child ingesting adult heart medication with drowsiness is a potential poisoning emergency requiring immediate medical attention.",
+  "at": "2026-12-23T15:15:02.845Z"
+ },
+ "requests": [
+  [
+   "POST",
+   201
+  ],
+  [
+   "GET",
+   200
+  ],
+  [
+   "DELETE",
+   204
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ],
+  [
+   "POST",
+   200
+  ]
+ ],
+ "leftAtSully": [],
+ "cost": 0.0123
+}

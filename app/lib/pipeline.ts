@@ -3,6 +3,8 @@
  *
  *   transcribe -> who is who -> one M1 request per item, and one for "Tell someone now" -> a person confirms
  *
+ * "Tell someone now" is asked for every transcript, also when the app could not tell who is who. The checklist waits for that.
+ *
  * A run is started once, by a person. It is never repeated on its own: when a request fails, the item is "Needs a person",
  * and the person can decide it or press the button to ask again.
  */
@@ -15,8 +17,8 @@ import { linesFromWords } from "./lines";
 import { decide, isFinal, leftToConfirm, STATUS_LABELS } from "./review";
 import { sampleAudio, sampleReplies, sampleWords } from "./samples";
 import { getCall, readAudio, updateCall } from "./store";
-import { askM1, savedM1Call, savedTranscriptionCall, SullyError, transcribe, type M1Request } from "./sully";
-import type { ApiCall, AppError, CallRecord, Status, UrgentAnswer, User, Who } from "./types";
+import { askM1, deleteJob, savedM1Call, savedTranscriptionCall, SullyError, transcribe, type M1Request } from "./sully";
+import type { ApiCall, AppError, CallRecord, Line, Status, UrgentAnswer, User, Who } from "./types";
 
 const refuse = (title: string, message: string, status = 409) => new Refusal(status, { title, message });
 const log = (c: CallRecord, by: string, what: string) => void c.log.push({ at: new Date().toISOString(), by, what });
@@ -86,20 +88,18 @@ export async function runCall(id: string, runId: string): Promise<void> {
           c.lines = lines;
           c.whoBy = "M1 and the voices";
         } else {
-          // Nobody is guessed. A person says who is who, and then starts the check.
-          c.state = "speakers";
+          // Nobody is guessed. A person says who is who, and then starts the check. Only the urgent words are read now.
           c.error = error;
-          c.run = undefined;
         }
       });
-      if (!lines) return;
     }
 
     const { words, lines } = call;
+    const sides = Boolean(call.whoBy);
     const jobs: Promise<unknown>[] = [];
     if (!call.urgent.finding && !call.urgent.decision) {
       jobs.push(
-        settle(ask(urgentRequest(words, lines), "Tell someone now"), (text) => readUrgent(text, lines), "noFinding").then(({ calls, result }) =>
+        settle(ask(urgentRequest(words, lines, sides), "Tell someone now"), (text) => readUrgent(text, lines, sides), "noFinding").then(({ calls, result }) =>
           save(calls, (c) => {
             if (!c.urgent.decision) c.urgent = { rev: c.urgent.rev + 1, keptNote: c.urgent.keptNote, ...result };
           }),
@@ -107,7 +107,7 @@ export async function runCall(id: string, runId: string): Promise<void> {
       );
     }
     call.items.forEach((review, i) => {
-      if (review.suggestion || review.decision) return;
+      if (!sides || review.suggestion || review.decision) return;
       const item = call.checklist.items[i];
       jobs.push(
         settle(ask(itemRequest(words, lines, item), item.question), (text) => readItem(text, item, lines), "noSuggestion").then(({ calls, result }) =>
@@ -120,13 +120,13 @@ export async function runCall(id: string, runId: string): Promise<void> {
     });
     await Promise.all(jobs);
     await save([], (c) => {
-      c.state = "ready";
+      c.state = c.whoBy ? "ready" : "speakers";
       c.run = undefined;
     });
   } catch (err) {
     if (!(err instanceof SullyError)) console.error(err);
     await save(err instanceof SullyError ? err.calls : [], (c) => {
-      c.state = c.words.length ? "ready" : "failed";
+      c.state = !c.words.length ? "failed" : c.whoBy ? "ready" : "speakers";
       c.error = toAppError(err);
       c.run = undefined;
     }).catch(() => undefined); // the call was deleted while the run was going
@@ -153,46 +153,94 @@ async function getWords(call: CallRecord): Promise<{ words: CallRecord["words"];
   }
   const audio = call.sample ? await sampleAudio(call.sample) : call.audio && (await readAudio(call.audio.file));
   if (!audio) throw new SullyError({ title: "No recording", message: "The recording is gone, so it cannot be transcribed." }, []);
-  return transcribe(audio, call.sample ? `${call.sample}.mp3` : call.audio!.file, call.audio?.mime ?? "audio/mpeg", TRANSCRIBE_WAIT_MS);
+  return transcribe(audio, call.sample ? `${call.sample}.mp3` : call.audio!.file, call.audio?.mime ?? "audio/mpeg", TRANSCRIBE_WAIT_MS, {
+    created: (job) => updateCall(call.id, (c) => void (c.jobsAtSully = [...(c.jobsAtSully ?? []), job])),
+    deleted: (job) => updateCall(call.id, (c) => forgetJob(c, job)),
+  });
+}
+
+const forgetJob = (c: CallRecord, job: string) => void (c.jobsAtSully = c.jobsAtSully?.filter((j) => j !== job));
+
+/** A person asks Sully again to delete the recording that is still there. One request for each job, and not billable. */
+export async function deleteAtSully(id: string, by: User): Promise<CallRecord> {
+  let call = await updateCall(id, (c) => {
+    if (isRunning(c)) throw refuse("Still working", "Sully is working on this call. Wait until it is done.");
+    if (!c.jobsAtSully?.length) throw refuse("Nothing to delete", "Sully has no recording of this call any more.");
+  });
+  let error: AppError | undefined;
+  for (const job of call.jobsAtSully ?? []) {
+    const res = await deleteJob(job).catch((err) => ({ call: undefined, gone: false, error: toAppError(err) }));
+    call = await updateCall(id, (c) => {
+      if (res.call) c.calls.push(res.call);
+      if (res.gone) forgetJob(c, job);
+      log(c, by.name, res.gone ? "Deleted the recording at Sully" : "Asked Sully again to delete the recording. It did not work");
+    });
+    if (!res.gone) error = "error" in res ? res.error : { title: "", message: "" };
+  }
+  if (error) throw refuse("Still not deleted at Sully", error.title ? `${error.title}. ${error.message}` : "Sully did not confirm the delete. Try again later.", 502);
+  return call;
 }
 
 // ---------- What a person can do. Each one runs inside the store's lock. ----------
 
 /** Ask again for what has no answer yet. With keys, a sample that used saved replies now asks M1 for real. */
 export function askAgain(c: CallRecord, by: User): string {
-  if (c.words.length && !c.whoBy) throw refuse("Who is who?", "First say who speaks in each line, then check the call.");
-  if (c.words.length && c.items.every((i) => i.suggestion || i.decision) && (c.urgent.finding || c.urgent.decision)) throw refuse("Nothing to ask", "Every item has a suggestion or was decided by a person.");
+  if (c.words.length && c.whoBy && c.items.every((i) => i.suggestion || i.decision) && (c.urgent.finding || c.urgent.decision)) throw refuse("Nothing to ask", "Every item has a suggestion or was decided by a person.");
   if (c.replay && !isDemoMode()) c.replay = false;
   const id = beginRun(c);
   log(c, by.name, "Asked Sully again for what was missing");
   return id;
 }
 
-/** A person says who speaks. M1's answers were given for the old lines, so they go, and confirmed items go back to "to confirm". */
-export function changeSpeakers(c: CallRecord, changes: { n: number; who: Who }[], by: User): void {
+const VOICE_ONLY = "The side was set for the whole voice, not for this line.";
+const OTHER_SIDE: Record<Who, Who> = { desk: "caller", caller: "desk", other: "other" };
+export type SpeakerChange = { n: number; who: Who };
+export type VoiceChange = { voice: number; who: Who };
+
+/**
+ * A person says who speaks. M1's answers were given for the old lines, so they go, and confirmed items go back to "to confirm".
+ *   changes   single lines that the person set. Only these lose the mark "Speaker unclear".
+ *   swap      the front desk and the caller change places. That changes the sides, not how sure anybody is, so every mark stays.
+ *   voices    everything one voice says. The lines are marked, unless the whole call has one side.
+ * One side only is possible: a call that nobody answered has no front desk.
+ */
+export function changeSpeakers(c: CallRecord, changes: SpeakerChange[], by: User, whole: { swap?: boolean; voices?: VoiceChange[] } = {}): void {
   if (isRunning(c)) throw refuse("Still working", "M1 is reading this call. Change the speakers when it is done.");
   if (!c.lines.length) throw refuse("No lines yet", "This call has no transcript yet.");
   const next = new Map(changes.map((x) => [x.n, x.who]));
+  const byVoice = new Map((whole.voices ?? []).map((x) => [x.voice, x.who]));
+  if (!next.size && !byVoice.size && !whole.swap) throw refuse("Nothing to save", "No line was changed.", 400);
   for (const n of next.keys()) if (!c.lines.some((l) => l.n === n)) throw refuse("Check the lines", `Line ${n} is not in this call.`, 400);
-  const lines = c.lines.map((l) => (next.has(l.n) ? { ...l, who: next.get(l.n)!, fixedBy: by.name } : l));
-  if (!lines.some((l) => l.who === "desk") || !lines.some((l) => l.who === "caller")) throw refuse("Who is who?", "At least one line must be the front desk, and at least one the caller.", 400);
-  const changed = lines.filter((l, i) => l.who !== c.lines[i].who).length;
   const first = !c.whoBy;
+  if (first && c.lines.some((l) => !next.has(l.n) && !byVoice.has(l.voice))) throw refuse("Who is who?", "Say who speaks in every line. When nobody answered the call, every line is the caller.", 400);
+  let lines = c.lines.map((l): Line => {
+    if (next.has(l.n)) return { ...l, who: next.get(l.n)!, fixedBy: by.name };
+    if (byVoice.has(l.voice)) return { ...l, who: byVoice.get(l.voice)!, fixedBy: undefined, unclear: l.unclear ?? VOICE_ONLY };
+    return whole.swap ? { ...l, who: OTHER_SIDE[l.who] } : l;
+  });
+  // The person said that the whole call has one side. There is nothing left to mix up.
+  if (byVoice.size && new Set(lines.map((l) => l.who)).size === 1) lines = lines.map((l) => ({ ...l, fixedBy: by.name }));
+  const changed = lines.filter((l, i) => l.who !== c.lines[i].who).length;
   c.lines = lines;
   c.whoBy = by.name;
   if (c.state === "speakers") c.state = "ready";
-  log(c, by.name, `Set who speaks: ${changes.length} line${changes.length === 1 ? "" : "s"} checked, ${changed} changed`);
+  log(c, by.name, `${whole.swap ? "Swapped the front desk and the caller" : byVoice.size ? "Said which voice is who" : "Set who speaks"}: ${next.size} line${next.size === 1 ? "" : "s"} checked, ${changed} changed`);
   if (!changed && !first) return; // the person agreed with the lines as they were
   c.finished = undefined;
   c.error = undefined;
   c.items = c.items.map((i) => ({ itemId: i.itemId, rev: i.rev + 1, keptNote: i.decision?.note || i.keptNote, noSuggestion: first ? undefined : "The speakers were changed after M1's answer." }));
   const f = c.urgent.finding;
   const handOffLines = f?.handOffLines.filter((n) => lines.find((l) => l.n === n)?.who === "desk") ?? [];
+  const finding = f && { ...f, handOffLines, handOff: handOffLines.length > 0 };
+  if (first && c.urgent.decision) {
+    c.urgent = { ...c.urgent, finding, rev: c.urgent.rev + 1 }; // the person answered from the words and the sound, before any side was named
+    return;
+  }
   c.urgent = {
     rev: c.urgent.rev + 1,
     keptNote: c.urgent.decision?.note || c.urgent.keptNote,
     // An urgent mark is never taken away by a change of speakers. "Nothing urgent" is, because it has to be read again.
-    ...(f?.urgent ? { finding: { ...f, handOffLines, handOff: f.handOff && handOffLines.length > 0 } } : { noFinding: first ? undefined : "The speakers were changed after M1's answer." }),
+    ...(f?.urgent ? { finding } : { noFinding: first ? (f ? "M1 found nothing urgent before anybody had said who speaks. Now it has to read the call again." : c.urgent.noFinding) : "The speakers were changed after M1's answer." }),
   };
 }
 
@@ -229,7 +277,7 @@ export function confirmItem(c: CallRecord, itemId: string, input: { status: Stat
 const URGENT_LOG: Record<UrgentAnswer, string> = { told: "someone was told", handed_off: "the call shows the hand-off", not_urgent: "nothing urgent" };
 
 export function answerUrgent(c: CallRecord, input: { answer: UrgentAnswer | null; note: string; rev: unknown }, by: User): void {
-  if (!c.words.length || !c.whoBy) throw refuse("Not ready", "This call has no checked transcript yet.");
+  if (!c.words.length) throw refuse("Not ready", "This call has no transcript yet.");
   checkRev(c.urgent.rev, input.rev);
   reopen(c, by);
   if (input.answer === null) {

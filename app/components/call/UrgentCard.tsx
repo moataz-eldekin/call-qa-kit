@@ -10,13 +10,14 @@ import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { Textarea } from "@/components/ui/Field";
 import { asAppError, sendJson } from "@/lib/client";
 import { useDraft } from "@/lib/drafts";
+import { useFocusAfter } from "@/lib/live";
 import { URGENT_ANSWERS } from "@/lib/output";
-import { urgentState } from "@/lib/review";
+import { CHECKING, urgentState } from "@/lib/review";
 import type { AppError, CallRecord, UrgentAnswer } from "@/lib/types";
 
 const HEAD = {
   tell: "Tell someone now",
-  unknown: "Nobody has checked this call for urgent words",
+  unknown: "Not checked for urgent symptoms",
   handed_off: "Urgent words, and a hand-off",
   none: "M1 found nothing urgent",
   answered: "Tell someone now: answered",
@@ -31,6 +32,7 @@ export function UrgentCard(p: CardProps) {
   const [note, setNote, forget] = useDraft(`${call.id}:urgent`, u.keptNote);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AppError | null>(null);
+  const heading = useFocusAfter<HTMLHeadingElement>(busy);
   const loud = (state === "tell" || state === "unknown") && !reading;
 
   async function send(answer: UrgentAnswer | null) {
@@ -55,31 +57,35 @@ export function UrgentCard(p: CardProps) {
   return (
     <section aria-label="Tell someone now" className={`flex flex-col gap-4 rounded-[16px] bg-paper p-5 md:p-6 ${loud ? "outline-2 -outline-offset-2 outline-ink" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-[20px] font-medium tracking-[-0.02em]">
+        <h2 ref={heading} tabIndex={-1} className="flex scroll-mt-32 items-center gap-2 text-[20px] font-medium tracking-[-0.02em]">
           <TriangleAlert aria-hidden className="h-5 w-5 shrink-0" strokeWidth={1.5} />
-          {reading ? "M1 is reading the call for urgent words" : HEAD[state]}
+          {reading ? "M1 is reading the call for urgent words" : u.decision && !p.checked ? `Tell someone now: ${CHECKING}` : HEAD[state]}
         </h2>
         {!u.decision && !reading ? <Badge tone={loud ? "ink" : "outline"}>A person must answer</Badge> : null}
       </div>
 
       {u.decision ? (
         <div className="flex flex-col gap-1 text-[14px]">
-          <p>
-            {URGENT_ANSWERS[u.decision.answer]}. Answered by {u.decision.by}.
-          </p>
+          {p.checked ? (
+            <p>
+              {URGENT_ANSWERS[u.decision.answer]}. Answered by {u.decision.by}.
+            </p>
+          ) : (
+            <p className="text-graphite">The app is asking the server if this answer still stands.</p>
+          )}
           {u.decision.note ? <p className="whitespace-pre-wrap">Note: {u.decision.note}</p> : null}
         </div>
       ) : state === "tell" ? (
-        <p className="text-[15px]">The caller seems to describe something urgent, and M1 found no hand-off in the call. Listen now. If it is urgent, tell a nurse or doctor, and make sure that someone calls back.</p>
+        <p className="text-[15px]">The caller seems to describe something urgent, and {call.whoBy ? "M1 found no hand-off in the call" : "nobody has said yet who is the front desk, so no hand-off counts"}. Listen now. If it is urgent, tell a nurse or doctor, and make sure that someone calls back.</p>
       ) : state === "unknown" && !reading ? (
-        <p className="text-[15px]">{u.noFinding ?? "M1 has not read this call yet."} Listen to the whole call.</p>
+        <p className="text-[15px]">{u.noFinding ?? "M1 has not read this call yet."} Listen to the whole call, and decide.</p>
       ) : state === "none" ? (
         <p className="text-[15px]">M1 can miss things. Listen before you confirm this.</p>
       ) : null}
 
       {f?.urgent ? (
         <div className="flex flex-col gap-3">
-          <p className="text-[14px] text-graphite">What the caller says:</p>
+          <p className="text-[14px] text-graphite">{call.whoBy ? "What the caller says:" : "The lines:"}</p>
           {lines(f.lines)}
           {f.handOff ? (
             <>

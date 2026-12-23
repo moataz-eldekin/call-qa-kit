@@ -33,8 +33,11 @@ export class SullyError extends Error {
 type SullyWord = { word: string; punctuated_word?: string; start?: number; end?: number; confidence?: number; speaker?: number };
 type Job = { id: string; status: "pending" | "processing" | "completed" | "failed"; result?: { error?: string; channels?: { words?: SullyWord[] }[] }; error?: { message?: string } };
 
+/** Told when a job starts to exist at Sully, and when Sully has confirmed that it is gone. */
+export type JobTracker = { created: (id: string) => Promise<unknown>; deleted: (id: string) => Promise<unknown> };
+
 /** Create the job, poll until it is done, then delete it at Sully. The create is the only billable request. */
-export async function transcribe(audio: Buffer, name: string, mime: string, waitMs: number): Promise<{ words: Word[]; calls: ApiCall[] }> {
+export async function transcribe(audio: Buffer, name: string, mime: string, waitMs: number, jobs?: JobTracker): Promise<{ words: Word[]; calls: ApiCall[] }> {
   const config = requireKeys("Transcription");
   const calls: ApiCall[] = [];
   const form = new FormData();
@@ -52,6 +55,7 @@ export async function transcribe(audio: Buffer, name: string, mime: string, wait
   const deadline = Date.now() + waitMs;
   const path = `${TRANSCRIPTIONS_PATH}/${id}`;
   try {
+    await jobs?.created(id);
     for (;;) {
       await new Promise((r) => setTimeout(r, 2000));
       const poll: ApiCall[] = [];
@@ -75,13 +79,22 @@ export async function transcribe(audio: Buffer, name: string, mime: string, wait
       if (Date.now() > deadline) throw new SullyError({ title: "Still transcribing", message: "Sully is still working on this recording, and the app stopped waiting. Try a shorter recording." }, calls);
     }
   } finally {
-    // Whatever happened, the job is deleted at Sully. A failed delete is recorded, and does not lose the words.
-    const deleted: ApiCall[] = [];
-    await send(baseCall("DELETE", path, "Delete the job at Sully", undefined, curl("DELETE", path)), { method: "DELETE", headers: auth(config) }, deleted).catch((err) => {
-      if (err instanceof SullyError) deleted.push(...err.calls);
-    });
-    calls.push(...deleted.slice(-1));
+    // Whatever happened, the job is deleted at Sully. A failed delete does not lose the words. The tracker still has the job, so the page says it.
+    const { call, gone } = await deleteJob(id);
+    calls.push(call);
+    if (gone) await jobs?.deleted(id).catch(() => undefined);
   }
+}
+
+/** Asks Sully once to delete a job. `gone` is true when Sully says so, or when Sully does not know the job (any more). */
+export async function deleteJob(id: string): Promise<{ call: ApiCall; gone: boolean }> {
+  const path = `${TRANSCRIPTIONS_PATH}/${id}`;
+  const calls: ApiCall[] = [];
+  await send(baseCall("DELETE", path, "Delete the job at Sully", undefined, curl("DELETE", path)), { method: "DELETE", headers: auth(requireKeys("Deleting the job")) }, calls).catch((err) => {
+    if (!(err instanceof SullyError) || !calls.length) throw err;
+  });
+  const call = calls[calls.length - 1];
+  return { call, gone: call.ok || call.status === 404 };
 }
 
 // ---------- M1 ----------

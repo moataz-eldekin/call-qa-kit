@@ -132,6 +132,8 @@ export type CallRecord = {
   /** The run in progress. A result from an older run is thrown away. */
   run?: { id: string; startedAt: string };
   error?: AppError;
+  /** Transcription jobs that Sully has not confirmed as deleted. While one is here, Sully may still have the recording. */
+  jobsAtSully?: string[];
   words: Word[];
   lines: Line[];
   /** Who said who is who: M1 with the voices, or a person. Empty until it is known. */

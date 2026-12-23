@@ -74,7 +74,7 @@ check("a hand-off with a front-desk line counts", finding({ hand_off: "yes", han
 check("a hand-off with only a caller line does not count", !finding({ hand_off: "yes", hand_off_lines: [caller] })!.handOff);
 check("a hand-off with no line does not count", !finding({ hand_off: "yes", hand_off_lines: [] })!.handOff);
 check("nothing urgent", finding({ urgent: "no", lines: [] })!.urgent === false);
-for (const [name, over] of Object.entries({ "no line": { lines: [] }, "a line that does not exist": { lines: [77] }, "a hand-off line that does not exist": { hand_off: "yes", hand_off_lines: [77] }, maybe: { urgent: "maybe" }, "no hand_off": { hand_off: null } })) check(`urgent, not accepted: ${name}`, "noFinding" in urgent(over));
+for (const [name, over] of Object.entries({ "no line": { lines: [] }, "a line that does not exist": { lines: [77] }, "a hand-off line that does not exist": { hand_off: "yes", hand_off_lines: [77] }, maybe: { urgent: "maybe" }, "no hand_off": { hand_off: null }, "nothing urgent, but with urgent lines": { urgent: "no" } })) check(`urgent, not accepted: ${name}`, "noFinding" in urgent(over));
 check("urgent, not JSON", "noFinding" in readUrgent("no", L));
 
 // Who speaks.
