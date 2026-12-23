@@ -36,6 +36,11 @@ type Job = { id: string; status: "pending" | "processing" | "completed" | "faile
 /** Told when a job starts to exist at Sully, and when Sully has confirmed that it is gone. */
 export type JobTracker = { created: (id: string) => Promise<unknown>; deleted: (id: string) => Promise<unknown> };
 
+/** curl does not know the audio types, and Sully refuses a file without one ("Unsupported audio file type"). */
+export function uploadForm(name: string, mime: string): string[] {
+  return [`--form "audio=@${name};type=${mime}"`, `--form "language=en"`, `--form "dictation=false"`];
+}
+
 /** Create the job, poll until it is done, then delete it at Sully. The create is the only billable request. */
 export async function transcribe(audio: Buffer, name: string, mime: string, waitMs: number, jobs?: JobTracker): Promise<{ words: Word[]; calls: ApiCall[] }> {
   const config = requireKeys("Transcription");
@@ -45,7 +50,7 @@ export async function transcribe(audio: Buffer, name: string, mime: string, wait
   form.append("language", "en");
   form.append("dictation", "false");
   const created = await send<{ data?: { id?: string } }>(
-    baseCall("POST", TRANSCRIPTIONS_PATH, `Transcribe ${name}`, `multipart/form-data: audio=@${name}, language=en, dictation=false`, curl("POST", TRANSCRIPTIONS_PATH, [`--form "audio=@${name}"`, `--form "language=en"`, `--form "dictation=false"`])),
+    baseCall("POST", TRANSCRIPTIONS_PATH, `Transcribe ${name}`, `multipart/form-data: audio=@${name}, language=en, dictation=false`, curl("POST", TRANSCRIPTIONS_PATH, uploadForm(name, mime))),
     { method: "POST", headers: auth(config), body: form },
     calls,
   );
@@ -147,7 +152,7 @@ export function savedM1Call(body: M1Request, label: string, reply: string): ApiC
 
 export function savedTranscriptionCall(name: string, words: Word[]): ApiCall {
   return {
-    ...baseCall("POST", TRANSCRIPTIONS_PATH, `Transcribe ${name}`, `multipart/form-data: audio=@${name}, language=en, dictation=false`, curl("POST", TRANSCRIPTIONS_PATH, [`--form "audio=@${name}"`, `--form "language=en"`, `--form "dictation=false"`])),
+    ...baseCall("POST", TRANSCRIPTIONS_PATH, `Transcribe ${name}`, `multipart/form-data: audio=@${name}, language=en, dictation=false`, curl("POST", TRANSCRIPTIONS_PATH, uploadForm(name, "audio/mpeg"))),
     demo: true,
     status: 200,
     ok: true,

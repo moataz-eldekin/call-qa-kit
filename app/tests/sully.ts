@@ -2,6 +2,7 @@
  * Whole runs against a made-up Sully on this computer (fetch is replaced, nothing is sent): calls where only one side speaks, the
  * urgent check before anybody knows who is who, and a recording that Sully did not delete. Run: npx tsx tests/sully.ts
  */
+import { savedTranscriptionCall } from "@/lib/sully";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -102,6 +103,8 @@ async function main() {
   check("a person can ask again before the sides are known", c.urgent.finding?.urgent === false);
   c = await start("no-words", { job: "failed" }, true);
   check("no words: failed, and near the top", c.state === "failed" && byUrgency(c, makeCall({ urgent: { rev: 0, finding: { urgent: false, handOff: false, lines: [], handOffLines: [], at: "" } } })) < 0);
+  const upload = savedTranscriptionCall("call.mp3", []).curl;
+  check("the upload command shown names the audio type, or Sully refuses the file", upload.includes("audio=@call.mp3;type=audio/mpeg"), upload);
 
   // A hand-off needs a front-desk line, so it cannot count while nobody knows who is who.
   c = await start("hand-off", { urgent: { ...URGENT, hand_off: "yes", hand_off_lines: [4] } });
