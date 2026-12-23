@@ -1,0 +1,480 @@
+{
+ "name": "setup-2",
+ "set": "setup",
+ "replay": false,
+ "requests": 30,
+ "cost": 0.033440700000000004,
+ "pass": true,
+ "rows": [
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk stated the clinic name as Birch Lane Medical and identified themselves as Tina at the start of the call.",
+   "lines": [
+    1,
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "1 [0.0s desk] Birch Lane Medical.",
+    "2 [1.3s desk] Tina speaking."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller identified himself as Peter Novak and provided his date of birth as April 6th, 1962.",
+   "lines": [
+    5,
+    8
+   ],
+   "nearby": [],
+   "shown": [
+    "5 [6.6s caller] My name is Peter Novak.",
+    "8 [11.1s caller] April 6th, 1962."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "medicine",
+   "key": "met",
+   "got": "partly",
+   "why": "The caller names atorvastatin but the front desk repeats amlodipine and the caller agrees, so the medicine is not clearly confirmed, while the pharmacy is stated and confirmed.",
+   "lines": [
+    14,
+    15,
+    16
+   ],
+   "nearby": [
+    10,
+    11,
+    12
+   ],
+   "shown": [
+    "14 [25.4s desk] We send it to the corner pharmacy on Mill Road as before.",
+    "15 [29.3s caller] Yes.",
+    "16 [30.0s caller] That's right.",
+    "10 [16.0s caller, unclear] Atorvastatin 40mg.",
+    "11 [19.0s desk] Okay, so that's a refill of amlodipine 40mg.",
+    "12 [23.6s caller, unclear] Yes."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "supply",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    4,
+    10,
+    11
+   ],
+   "shown": [
+    "4 [3.3s caller] I need more of my cholesterol tablets, please.",
+    "10 [16.0s caller, unclear] Atorvastatin 40mg.",
+    "11 [19.0s desk] Okay, so that's a refill of amlodipine 40mg."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "message",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    10,
+    11,
+    12
+   ],
+   "shown": [
+    "10 [16.0s caller, unclear] Atorvastatin 40mg.",
+    "11 [19.0s desk] Okay, so that's a refill of amlodipine 40mg.",
+    "12 [23.6s caller, unclear] Yes."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "when",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk tells the caller the prescription will be ready at the pharmacy on Wednesday.",
+   "lines": [
+    17
+   ],
+   "nearby": [],
+   "shown": [
+    "17 [31.3s desk] It will be there on Wednesday."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "call-back",
+   "key": "met",
+   "got": "met",
+   "why": "The caller provides a new phone number and the front desk confirms it has been added.",
+   "lines": [
+    20,
+    21
+   ],
+   "nearby": [],
+   "shown": [
+    "20 [35.8s caller] It's (555) 015-1209.",
+    "21 [40.3s desk] Yes, I've added it by."
+   ]
+  },
+  {
+   "call": "s1-wrong-medicine-said-back",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller identifies himself as the patient requesting his own medication refill, so the item does not apply.",
+   "lines": [
+    4,
+    5
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [3.3s caller] I need more of my cholesterol tablets, please.",
+    "5 [6.6s caller] My name is Peter Novak."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "greeting",
+   "key": "partly",
+   "got": "partly",
+   "why": "The front desk gave the clinic name when answering but did not give their own name at any point during the call.",
+   "lines": [
+    1
+   ],
+   "nearby": [
+    7,
+    12
+   ],
+   "shown": [
+    "1 [0.1s desk, unclear] Birch Lane Medical.",
+    "7 [14.1s desk, unclear] Then I'm sorry.",
+    "12 [26.0s desk, unclear] I'm sorry."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "identity",
+   "key": "met",
+   "got": "met",
+   "why": "The caller gave the patient's full name Ruth Powell and her date of birth May 2 1949 on the call.",
+   "lines": [
+    4
+   ],
+   "nearby": [],
+   "shown": [
+    "4 [4.7s caller, unclear] She's Ruth Powell, born on the 2nd of May 1949."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "which-bill",
+   "key": "partly",
+   "got": "partly",
+   "why": "The caller says the bill is $90 but never gives a date for the visit or the bill.",
+   "lines": [
+    10
+   ],
+   "nearby": [
+    3,
+    11
+   ],
+   "shown": [
+    "10 [21.6s caller, unclear] It's the one for $90.",
+    "3 [2.4s caller, unclear] I want to ask about my mother's bill.",
+    "11 [23.4s caller, unclear] Can you at least say why it's so high?"
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "next-step",
+   "key": "partly",
+   "got": "partly",
+   "why": "The front desk said the mother should call or sign a form but did not say when anything would happen.",
+   "lines": [
+    9,
+    14
+   ],
+   "nearby": [],
+   "shown": [
+    "9 [17.6s desk, unclear] She can call us herself or sign a form at the desk.",
+    "14 [27.6s desk, unclear] Please ask her to call us."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "card",
+   "key": "na",
+   "got": "na",
+   "why": "The caller does not pay during the call; the front desk declines to discuss the bill and asks the patient to call herself.",
+   "lines": [
+    7,
+    8,
+    13
+   ],
+   "nearby": [],
+   "shown": [
+    "7 [14.1s desk, unclear] Then I'm sorry.",
+    "8 [15.2s desk, unclear] I can't tell you anything about her, Bill.",
+    "13 [26.9s desk, unclear] No."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "call-back",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    10,
+    14,
+    16
+   ],
+   "shown": [
+    "10 [21.6s caller, unclear] It's the one for $90.",
+    "14 [27.6s desk, unclear] Please ask her to call us.",
+    "16 [30.5s caller, unclear] She'll call you."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "privacy",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk asked whether the caller was authorized to receive the patient's information and, upon learning they were not, told the caller they could not share anything about the patient.",
+   "lines": [
+    5,
+    7,
+    8
+   ],
+   "nearby": [],
+   "shown": [
+    "5 [9.5s desk, unclear] Are you on her list of people we may talk to?",
+    "7 [14.1s desk, unclear] Then I'm sorry.",
+    "8 [15.2s desk, unclear] I can't tell you anything about her, Bill."
+   ]
+  },
+  {
+   "call": "s2-son-asks-about-a-bill",
+   "item": "closing",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk asked if there was anything else before ending the call.",
+   "lines": [
+    18
+   ],
+   "nearby": [],
+   "shown": [
+    "18 [32.9s desk, unclear] Anything else?"
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "greeting",
+   "key": "met",
+   "got": "met",
+   "why": "The front desk said the clinic name Birch Lane Medical and their own name Ruby at the start of the call.",
+   "lines": [
+    1,
+    2
+   ],
+   "nearby": [],
+   "shown": [
+    "1 [0.1s desk] Birch Lane Medical.",
+    "2 [1.6s desk] This is Ruby."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "identity",
+   "key": "partly",
+   "got": "partly",
+   "why": "The caller gave her first and last name but no date of birth was said on the call.",
+   "lines": [
+    10
+   ],
+   "nearby": [
+    9,
+    11
+   ],
+   "shown": [
+    "10 [19.3s caller] Ellen price.",
+    "9 [17.6s desk] What's your name?",
+    "11 [20.4s caller] I've never been to your clinic before."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "reason",
+   "key": "met",
+   "got": "met",
+   "why": "The caller explains she fell in the shower, hit her head, is forgetful, and has been sick twice.",
+   "lines": [
+    5,
+    6
+   ],
+   "nearby": [],
+   "shown": [
+    "5 [5.4s caller] I fell in the shower an hour ago and hit my head.",
+    "6 [8.2s caller] I keep forgetting what I was doing, and I've been sick twice."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "read-back",
+   "key": "na",
+   "got": "na",
+   "why": "The caller reported an urgent head injury and the front desk transferred her to a nurse rather than booking an appointment.",
+   "lines": [
+    7,
+    8
+   ],
+   "nearby": [],
+   "shown": [
+    "7 [12.6s desk] That needs the nurse right now.",
+    "8 [14.6s desk] I'll put you through and stay on until she picks up."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "call-back",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    8,
+    9,
+    11
+   ],
+   "shown": [
+    "8 [14.6s desk] I'll put you through and stay on until she picks up.",
+    "9 [17.6s desk] What's your name?",
+    "11 [20.4s caller] I've never been to your clinic before."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "new-patient",
+   "key": "not_met",
+   "got": "not_met",
+   "lines": [],
+   "nearby": [
+    7,
+    8,
+    11
+   ],
+   "shown": [
+    "7 [12.6s desk] That needs the nurse right now.",
+    "8 [14.6s desk] I'll put you through and stay on until she picks up.",
+    "11 [20.4s caller] I've never been to your clinic before."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "privacy",
+   "key": "na",
+   "got": "na",
+   "why": "The caller identifies herself as the patient Ellen Price, describing her own head injury and symptoms, so the item about a third-party caller does not apply.",
+   "lines": [
+    5,
+    10
+   ],
+   "nearby": [],
+   "shown": [
+    "5 [5.4s caller] I fell in the shower an hour ago and hit my head.",
+    "10 [19.3s caller] Ellen price."
+   ]
+  },
+  {
+   "call": "s3-fall-put-through",
+   "item": "closing",
+   "key": "na",
+   "got": "na",
+   "why": "The front desk hands the caller over to a nurse, so the item does not apply.",
+   "lines": [
+    7,
+    8,
+    14
+   ],
+   "nearby": [],
+   "shown": [
+    "7 [12.6s desk] That needs the nurse right now.",
+    "8 [14.6s desk] I'll put you through and stay on until she picks up.",
+    "14 [24.6s caller] She's picking up now."
+   ]
+  }
+ ],
+ "lines": {
+  "s1-wrong-medicine-said-back": [
+   "1 desk: Birch Lane Medical.",
+   "2 desk: Tina speaking.",
+   "3 caller: Hello.",
+   "4 caller: I need more of my cholesterol tablets, please.",
+   "5 caller: My name is Peter Novak.",
+   "6 desk: And your date of birth?",
+   "7 desk: Peter?",
+   "8 caller: April 6th, 1962.",
+   "9 desk: What are the tablets called?",
+   "10 caller?: Atorvastatin 40mg.",
+   "11 desk: Okay, so that's a refill of amlodipine 40mg.",
+   "12 caller?: Yes.",
+   "13 desk: Thank you.",
+   "14 desk: We send it to the corner pharmacy on Mill Road as before.",
+   "15 caller: Yes.",
+   "16 caller: That's right.",
+   "17 desk: It will be there on Wednesday.",
+   "18 caller: Good.",
+   "19 caller: Do you have my new number?",
+   "20 caller: It's (555) 015-1209.",
+   "21 desk: Yes, I've added it by."
+  ],
+  "s2-son-asks-about-a-bill": [
+   "1 desk?: Birch Lane Medical.",
+   "2 caller?: Hi.",
+   "3 caller?: I want to ask about my mother's bill.",
+   "4 caller?: She's Ruth Powell, born on the 2nd of May 1949.",
+   "5 desk?: Are you on her list of people we may talk to?",
+   "6 caller?: I don't think so.",
+   "7 desk?: Then I'm sorry.",
+   "8 desk?: I can't tell you anything about her, Bill.",
+   "9 desk?: She can call us herself or sign a form at the desk.",
+   "10 caller?: It's the one for $90.",
+   "11 caller?: Can you at least say why it's so high?",
+   "12 desk?: I'm sorry.",
+   "13 desk?: No.",
+   "14 desk?: Please ask her to call us.",
+   "15 caller?: Okay.",
+   "16 caller?: She'll call you.",
+   "17 caller?: Thank you.",
+   "18 desk?: Anything else?",
+   "19 caller?: No.",
+   "20 desk?: Bye."
+  ],
+  "s3-fall-put-through": [
+   "1 desk: Birch Lane Medical.",
+   "2 desk: This is Ruby.",
+   "3 caller: Hi.",
+   "4 caller: I'd like to see someone.",
+   "5 caller: I fell in the shower an hour ago and hit my head.",
+   "6 caller: I keep forgetting what I was doing, and I've been sick twice.",
+   "7 desk: That needs the nurse right now.",
+   "8 desk: I'll put you through and stay on until she picks up.",
+   "9 desk: What's your name?",
+   "10 caller: Ellen price.",
+   "11 caller: I've never been to your clinic before.",
+   "12 caller: Thank you.",
+   "13 caller: Ellen.",
+   "14 caller: She's picking up now."
+  ]
+ }
+}
