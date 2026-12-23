@@ -11,7 +11,7 @@ export function PrintBar({ text, backHref }: { text: string; backHref: string })
     <div className="flex flex-wrap items-center gap-2 print:hidden">
       <Link href={backHref} className={buttonClass("ghost")}>
         <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.5} />
-        Back to the report
+        Back to the call
       </Link>
       <span className="flex-1" />
       <CopyButton text={text} label="Copy text" />

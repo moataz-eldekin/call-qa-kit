@@ -111,6 +111,8 @@ export type CallRecord = {
   id: string;
   createdAt: string;
   updatedAt: string;
+  /** Goes up with every save, so the browser never puts an older copy over a newer one. */
+  version: number;
   demo: boolean;
   title: string;
   createdBy: { id: string; name: string };
@@ -121,7 +123,8 @@ export type CallRecord = {
   sample?: string;
   /** Use the saved replies of a sample, so nothing is sent to Sully. */
   replay: boolean;
-  consent: { by: string; at: string };
+  /** Who said that the people on the call were told about the recording. Not needed for the made-up samples. */
+  consent?: { by: string; at: string };
   audio?: { file: string; mime: string; bytes: number };
   /** A copy of the checklist as it was when the call was added. */
   checklist: Pick<Checklist, "id" | "name" | "items" | "rev">;
@@ -131,6 +134,8 @@ export type CallRecord = {
   error?: AppError;
   words: Word[];
   lines: Line[];
+  /** Who said who is who: M1 with the voices, or a person. Empty until it is known. */
+  whoBy?: string;
   items: ItemReview[];
   urgent: UrgentReview;
   finished?: { by: string; at: string };

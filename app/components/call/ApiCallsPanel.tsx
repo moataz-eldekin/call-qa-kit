@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { CopyButton } from "@/components/ui/CopyButton";
 import type { ApiCall } from "@/lib/types";
 
-/** The "how do I replicate this" panel: every Sully request made for this report (Text to JSON and M1). */
+/** The "how do I replicate this" panel: every Sully request made for this call (Transcription and M1), with its cost. */
 export function ApiCallsPanel({ calls }: { calls: ApiCall[] }) {
   return (
     <details className="group/calls rounded-[16px] border border-fog bg-paper">
@@ -12,6 +12,7 @@ export function ApiCallsPanel({ calls }: { calls: ApiCall[] }) {
         <Code aria-hidden className="h-5 w-5" strokeWidth={1.5} />
         <span className="text-[18px] font-medium">API calls</span>
         <Badge>{calls.length}</Badge>
+        <span className="text-[14px] text-graphite">${calls.reduce((n, c) => n + (c.cost ?? 0), 0).toFixed(3)}</span>
         <ChevronRight aria-hidden className="ml-auto h-5 w-5 transition-transform group-open/calls:rotate-90" strokeWidth={1.5} />
       </summary>
       <div className="flex flex-col gap-3 px-6 pb-6 md:px-10 md:pb-10">
@@ -34,7 +35,7 @@ function CallRow({ call }: { call: ApiCall }) {
           <span className="truncate text-[12px] text-graphite">{call.label}</span>
         </span>
         <span className="flex items-center gap-2 text-[12px] text-graphite">
-          {call.demo ? <Badge tone="outline">Demo</Badge> : null}
+          {call.demo ? <Badge tone="outline">Saved</Badge> : null}
           <span className="font-medium text-ink">{call.status ?? "no response"}</span>
           <span className="hidden sm:inline">{formatMs(call.latencyMs)}</span>
           <ChevronRight aria-hidden className="h-4 w-4 transition-transform group-open:rotate-90" strokeWidth={1.5} />
@@ -52,9 +53,7 @@ function CallRow({ call }: { call: ApiCall }) {
           <dd className="font-mono text-[13px] break-all">{call.requestId ?? "none"}</dd>
           <dt className="text-graphite">Time</dt>
           <dd>
-            <time dateTime={call.at} suppressHydrationWarning>
-              <LocalTime iso={call.at} timeOnly />
-            </time>
+            <LocalTime iso={call.at} timeOnly />
           </dd>
           {Object.entries(call.requestHeaders).map(([k, v]) => (
             <HeaderRow key={k} name={k} value={v} />
@@ -64,7 +63,7 @@ function CallRow({ call }: { call: ApiCall }) {
         {call.error ? <p className="font-medium">Error: {call.error}</p> : null}
         {call.requestBody ? <CodeBlock title="Request body (truncated)" text={call.requestBody} /> : null}
         {call.responsePreview ? <CodeBlock title="Response" text={call.responsePreview} /> : null}
-        <CodeBlock title={call.method === "WS" ? "Command" : "curl"} text={call.curl} copy collapsedLines={14} />
+        <CodeBlock title="curl" text={call.curl} copy collapsedLines={14} />
       </div>
     </details>
   );

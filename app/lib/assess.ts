@@ -61,6 +61,9 @@ export function readWho(reply: string, lines: Line[]): Line[] | undefined {
     usual.set(voice, (Object.keys(count) as Who[]).sort((a, b) => count[b] - count[a])[0]);
   }
   const oneVoice = usual.size < 2;
+  // When no voice is mostly the front desk, or none is mostly the caller, the voices confirm nothing: every line is marked.
+  const sides = new Set(usual.values());
+  const noHelp = !(sides.has("desk") && sides.has("caller"));
   const out = lines.map((l): Line => {
     const who = said.get(l.n);
     const { unclear: _old, fixedBy: _by, ...rest } = l;
@@ -68,6 +71,7 @@ export function readWho(reply: string, lines: Line[]): Line[] | undefined {
     void _by;
     if (!who) return { ...rest, who: usual.get(l.voice)!, unclear: "M1 did not say who speaks here." };
     if (oneVoice) return { ...rest, who, unclear: "Sully heard only one voice on this call. This is a reading of the words." };
+    if (noHelp) return { ...rest, who, unclear: "The voices do not tell the front desk and the caller apart. This is a reading of the words." };
     if (who !== usual.get(l.voice)) return { ...rest, who, unclear: "The voice and the words point to different people." };
     return { ...rest, who };
   });

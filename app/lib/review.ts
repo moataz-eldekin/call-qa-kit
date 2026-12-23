@@ -3,7 +3,7 @@
  *
  * `isFinal` is the one test that every page, export and print uses. `total` returns nothing until it is true.
  */
-import type { CallRecord, ChecklistItem, Decision, ItemReview, Status, UrgentReview } from "./types";
+import type { CallRecord, ChecklistItem, Decision, ItemReview, Status, UrgentReview, User } from "./types";
 
 export const DRAFT_LABEL = "Draft, not reviewed";
 export const NOT_FOUND_TEXT = "We did not find this in the call";
@@ -64,3 +64,8 @@ export function decide(item: ItemReview, status: Status, note: string, by: strin
 }
 
 export const needsPerson = (i: ItemReview) => !i.decision && !i.suggestion;
+
+/** Front-desk staff see a call only when it is theirs and a person confirmed the whole review. */
+export function canView(user: User, call: CallRecord): boolean {
+  return user.role !== "staff" || (call.staff?.id === user.id && isFinal(call));
+}

@@ -7,11 +7,11 @@
  *
  * Writes eval/<name>.md and eval/<name>.json. Exit code 1 when the pass mark is missed.
  */
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { itemRequest, readItem, readUrgent, readWho, urgentRequest, whoRequest } from "../lib/assess";
 import { evidence, linesFromWords } from "../lib/lines";
+import { requestHash } from "../lib/pipeline";
 import { byUrgency, newReview } from "../lib/review";
 import { askM1, type M1Request } from "../lib/sully";
 import type { CallRecord, Checklist, Line, Status, Word } from "../lib/types";
@@ -46,7 +46,7 @@ async function runCall(slug: string) {
   const saved: Record<string, string> = replay ? read("replies.json") : {};
   const replies: Record<string, string> = {};
   const ask = async (body: M1Request, label: string) => {
-    const hash = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 24);
+    const hash = requestHash(body);
     if (replay) {
       if (!(hash in saved)) throw new Error(`No saved reply: ${slug} ${label}`);
       return saved[hash];
